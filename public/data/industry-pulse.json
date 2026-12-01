@@ -1,20 +1,16 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25T21:44:44.000Z",
+  "updatedAt": "2026-12-01T17:13:53.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
     "currency": "USD",
     "unit": "metric ton",
     "frequency": "monthly",
-    "latest": 14473.06,
-    "latestPeriod": "2026-09-01",
-    "changePct": 11.75,
+    "latest": 14507.97,
+    "latestPeriod": "2026-10-01",
+    "changePct": 15.8,
     "trend": [
-      {
-        "date": "2026-02-01",
-        "value": 12951.34
-      },
       {
         "date": "2026-03-01",
         "value": 12528.71
@@ -42,6 +38,10 @@
       {
         "date": "2026-09-01",
         "value": 14473.06
+      },
+      {
+        "date": "2026-10-01",
+        "value": 14507.97
       }
     ],
     "source": {
@@ -50,6 +50,18 @@
     }
   },
   "news": [
+    {
+      "title": "Last Call: 2027 NPI Awards Nominations Close Friday",
+      "url": "https://pcea.net/2026/12/01/last-call-2027-npi-awards-nominations-close-friday/",
+      "source": "PCEA",
+      "publishedAt": "2026-12-01T17:13:53.000Z"
+    },
+    {
+      "title": "Electronics Foundation Unveils “Invest in the Future” Campaign to Inspire Tomorrow’s Electronics Workforce",
+      "url": "https://www.electronics.org/news-release/electronics-foundation-unveils-invest-future-campaign-inspire-tomorrows-electronics",
+      "source": "Global Electronics Association",
+      "publishedAt": "2026-12-01T14:00:00.000Z"
+    },
     {
       "title": "The Global Electronics Association Issues a Section 301 Tariffs Statement",
       "url": "https://www.electronics.org/news-release/global-electronics-association-issues-section-301-tariffs-statement",
@@ -61,18 +73,6 @@
       "url": "https://www.electronics.org/news-release/north-american-pcb-industry-posts-strong-year-over-year-growth-october",
       "source": "Global Electronics Association",
       "publishedAt": "2026-11-24T16:57:10.000Z"
-    },
-    {
-      "title": "North American EMS Bookings More Than Double Year Over Year in October",
-      "url": "https://www.electronics.org/news-release/north-american-ems-bookings-more-double-year-over-year-october",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-11-24T16:31:31.000Z"
-    },
-    {
-      "title": "3rd Pan-European Electronics Design Conference",
-      "url": "https://www.electronics.org/event/3rd-pan-european-electronics-design-conference",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-11-23T12:53:17.000Z"
     }
   ],
   "newsSources": [
