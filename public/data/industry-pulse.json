@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T17:13:53.000Z",
+  "updatedAt": "2026-12-03T06:00:00.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,6 +51,12 @@
   },
   "news": [
     {
+      "title": "Global Electronics Association Renews Call for Proportionate, Risk‑Based PFAS Rules in EU",
+      "url": "https://www.electronics.org/news-release/EU-needs-proportionate-risk-based-PFAS-rules",
+      "source": "Global Electronics Association",
+      "publishedAt": "2026-12-03T06:00:00.000Z"
+    },
+    {
       "title": "Last Call: 2027 NPI Awards Nominations Close Friday",
       "url": "https://pcea.net/2026/12/01/last-call-2027-npi-awards-nominations-close-friday/",
       "source": "PCEA",
@@ -67,12 +73,6 @@
       "url": "https://www.electronics.org/news-release/global-electronics-association-issues-section-301-tariffs-statement",
       "source": "Global Electronics Association",
       "publishedAt": "2026-11-25T21:44:44.000Z"
-    },
-    {
-      "title": "North American PCB Industry Posts Strong Year-Over-Year Growth in October",
-      "url": "https://www.electronics.org/news-release/north-american-pcb-industry-posts-strong-year-over-year-growth-october",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-11-24T16:57:10.000Z"
     }
   ],
   "newsSources": [
