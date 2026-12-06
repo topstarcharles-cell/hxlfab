@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T06:00:00.000Z",
+  "updatedAt": "2026-12-01T17:13:53.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,28 +51,28 @@
   },
   "news": [
     {
-      "title": "Global Electronics Association Renews Call for Proportionate, Risk‑Based PFAS Rules in EU",
-      "url": "https://www.electronics.org/news-release/EU-needs-proportionate-risk-based-PFAS-rules",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-03T06:00:00.000Z"
-    },
-    {
       "title": "Last Call: 2027 NPI Awards Nominations Close Friday",
       "url": "https://pcea.net/2026/12/01/last-call-2027-npi-awards-nominations-close-friday/",
       "source": "PCEA",
       "publishedAt": "2026-12-01T17:13:53.000Z"
     },
     {
-      "title": "Electronics Foundation Unveils “Invest in the Future” Campaign to Inspire Tomorrow’s Electronics Workforce",
-      "url": "https://www.electronics.org/news-release/electronics-foundation-unveils-invest-future-campaign-inspire-tomorrows-electronics",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-01T14:00:00.000Z"
+      "title": "2027 NPI Awards Nominations Due Dec. 4",
+      "url": "https://pcea.net/2026/11/17/2027-npi-awards-nominations-due-dec-4/",
+      "source": "PCEA",
+      "publishedAt": "2026-11-17T20:54:49.000Z"
     },
     {
-      "title": "The Global Electronics Association Issues a Section 301 Tariffs Statement",
-      "url": "https://www.electronics.org/news-release/global-electronics-association-issues-section-301-tariffs-statement",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-11-25T21:44:44.000Z"
+      "title": "PCEA Releases On-Demand Training Module on Electromagnetic Applications in Printed Circuit Engineering",
+      "url": "https://pcea.net/2026/11/16/pcea-releases-on-demand-training-module-on-electromagnetic-applications-in-printed-circuit-engineering/",
+      "source": "PCEA",
+      "publishedAt": "2026-11-16T20:59:24.000Z"
+    },
+    {
+      "title": "PCEA Issues Call for Abstracts for PCB West 2027",
+      "url": "https://pcea.net/2026/11/10/pcea-issues-call-for-abstracts-for-pcb-west-2027/",
+      "source": "PCEA",
+      "publishedAt": "2026-11-10T14:03:27.000Z"
     }
   ],
   "newsSources": [
