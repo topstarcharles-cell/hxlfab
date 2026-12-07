@@ -67,6 +67,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://hxlfab.com/articles/hybrid-pcb-stackup-fr4-ptfe/</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hxlfab.com/articles/ipc-class-2-vs-class-3/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -182,6 +188,12 @@
   </url>
   <url>
     <loc>https://hxlfab.com/articles/rf-ptfe-pcb-material-selection/</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hxlfab.com/articles/ultra-thin-pcb-manufacturing/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
