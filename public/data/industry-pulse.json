@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T07:00:00.000Z",
+  "updatedAt": "2026-12-08T21:17:23.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,6 +51,12 @@
   },
   "news": [
     {
+      "title": "PCB West 2027 Abstract Deadline is January 8",
+      "url": "https://pcea.net/2026/12/08/pcb-west-2027-abstract-deadline-is-january-8/",
+      "source": "PCEA",
+      "publishedAt": "2026-12-08T21:17:23.000Z"
+    },
+    {
       "title": "How Researchers and Industry Experts Collaborate to Advance Electronics Design: Five Questions with… Peter Tranitz",
       "url": "https://www.electronics.org/blog/how-researchers-and-industry-experts-collaborate-advance-electronics-design-five-questions",
       "source": "Global Electronics Association",
@@ -67,12 +73,6 @@
       "url": "https://www.electronics.org/blog/what-section-301-tariffs-could-mean-electronics",
       "source": "Global Electronics Association",
       "publishedAt": "2026-12-07T17:26:33.000Z"
-    },
-    {
-      "title": "Global Electronics Association Renews Call for Proportionate, Risk‑Based PFAS Rules in EU",
-      "url": "https://www.electronics.org/news-release/EU-needs-proportionate-risk-based-PFAS-rules",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-03T06:00:00.000Z"
     }
   ],
   "newsSources": [
