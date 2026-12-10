@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T21:17:23.000Z",
+  "updatedAt": "2026-12-10T15:39:13.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,6 +51,12 @@
   },
   "news": [
     {
+      "title": "Build Your Workforce: Receive Up to $6,000 per Apprentice",
+      "url": "https://www.electronics.org/event/build-your-workforce-receive-6000-apprentice",
+      "source": "Global Electronics Association",
+      "publishedAt": "2026-12-10T15:39:13.000Z"
+    },
+    {
       "title": "PCB West 2027 Abstract Deadline is January 8",
       "url": "https://pcea.net/2026/12/08/pcb-west-2027-abstract-deadline-is-january-8/",
       "source": "PCEA",
@@ -67,12 +73,6 @@
       "url": "https://www.electronics.org/news-release/pan-european-electronics-design-conference-2027-connects-system-performance-ai-and",
       "source": "Global Electronics Association",
       "publishedAt": "2026-12-08T07:00:00.000Z"
-    },
-    {
-      "title": "What Section 301 Tariffs Could Mean for Electronics",
-      "url": "https://www.electronics.org/blog/what-section-301-tariffs-could-mean-electronics",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-07T17:26:33.000Z"
     }
   ],
   "newsSources": [
