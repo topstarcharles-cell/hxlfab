@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T15:39:13.000Z",
+  "updatedAt": "2026-12-11T16:15:34.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,6 +51,12 @@
   },
   "news": [
     {
+      "title": "Factory Resilience Starts with Production: What to Protect First",
+      "url": "https://www.electronics.org/event/factory-resilience-starts-production-what-protect-first",
+      "source": "Global Electronics Association",
+      "publishedAt": "2026-12-11T16:15:34.000Z"
+    },
+    {
       "title": "Build Your Workforce: Receive Up to $6,000 per Apprentice",
       "url": "https://www.electronics.org/event/build-your-workforce-receive-6000-apprentice",
       "source": "Global Electronics Association",
@@ -65,12 +71,6 @@
     {
       "title": "How Researchers and Industry Experts Collaborate to Advance Electronics Design: Five Questions with… Peter Tranitz",
       "url": "https://www.electronics.org/blog/how-researchers-and-industry-experts-collaborate-advance-electronics-design-five-questions",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-08T07:00:00.000Z"
-    },
-    {
-      "title": "Pan-European Electronics Design Conference 2027 Connects System Performance, AI and Product Lifecycle Challenges",
-      "url": "https://www.electronics.org/news-release/pan-european-electronics-design-conference-2027-connects-system-performance-ai-and",
       "source": "Global Electronics Association",
       "publishedAt": "2026-12-08T07:00:00.000Z"
     }
