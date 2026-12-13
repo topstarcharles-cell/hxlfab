@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microvia Reliability: Stacked vs Staggered | HXLFAB</title>
+  <meta name="description" content="Stacked or staggered microvias? Aspect ratio, target pads, filling and thermal stress rules that decide HDI microvia reliability in production.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/microvia-reliability-stacked-vs-staggered/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="Microvia Reliability: Stacked vs Staggered | HXLFAB"><meta property="og:description" content="Stacked or staggered microvias? Aspect ratio, target pads, filling and thermal stress rules that decide HDI microvia reliability in production."><meta property="og:url" content="https://hxlfab.com/articles/microvia-reliability-stacked-vs-staggered/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/microvia-reliability-stacked-vs-staggered/#article","headline":"Microvia Reliability: Stacked vs Staggered Vias","description":"Stacked or staggered microvias? Aspect ratio, target pads, filling and thermal stress rules that decide HDI microvia reliability in production.","url":"https://hxlfab.com/articles/microvia-reliability-stacked-vs-staggered/","datePublished":"2026-12-12","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"Microvia Reliability: Stacked vs Staggered Vias","item":"https://hxlfab.com/articles/microvia-reliability-stacked-vs-staggered/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Microvia Reliability: Stacked vs Staggered Vias</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>Microvia Reliability: Stacked vs Staggered Vias</h1><p class="lede">Stacked or staggered microvias? Aspect ratio, target pads, filling and thermal stress rules that decide HDI microvia reliability in production.</p><p class="breadcrumbs">Published December 12, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>Microvias are what make HDI boards dense: a laser-drilled hole of around 0.10 mm connects one layer to the next without consuming the routing channels a through hole would block. They are also the structure most likely to be blamed when an HDI board fails in the field, because a microvia is a small plated interface asked to survive every thermal cycle the product ever sees. Whether that interface lasts depends less on the laser and more on three design decisions made in CAD: the aspect ratio of each via, whether vias are stacked directly on top of each other or staggered, and how the target pad underneath is built.</p>
+<p>This guide explains how those decisions affect reliability, and what to check before releasing an HDI design.</p>
+<h2>What a microvia actually is</h2>
+<p>A microvia is a blind via formed by laser ablation through a thin dielectric layer, typically connecting an outer layer to the first inner layer, or one inner layer to the next in a sequential build-up stackup. The hole is tapered rather than cylindrical, and it lands on a copper target pad on the layer below. Copper is then plated into the hole to connect the two layers. In some constructions the via is filled and capped, giving a flat surface that a component pad or another via can sit on.</p>
+<p>Two dimensions define the structure. The first is diameter: HXLFAB laser-drills microvias down to 0.10 mm. The second is dielectric thickness — the depth the laser has to cut and the plating has to cover. The ratio between them, depth divided by diameter, is the aspect ratio, and it is the single most important reliability number in the design.</p>
+<h2>Aspect ratio: keep it at or below 1:1</h2>
+<p>Plating chemistry has to reach the bottom of the hole and deposit copper evenly over the walls and the target pad interface. The deeper and narrower the hole, the harder that becomes. A common design rule is to keep microvia aspect ratio at or below 1:1 — dielectric thickness no greater than the via diameter — and many fabricators prefer a more conservative ratio for high-reliability work.</p>
+<p>If your stackup puts a thick prepreg layer between the surface and the first inner layer, a 0.10 mm microvia through it may exceed a 1:1 ratio before routing even starts. The fixes are structural: use a thinner build-up dielectric, increase the microvia diameter, or move the connection to a mechanically drilled blind via instead. HXLFAB&#x27;s minimum mechanical drill is 0.15 mm, so there is a practical handover point where a small mechanical blind via is more reliable than an over-deep laser via. Decide this at stackup stage, with the fabricator&#x27;s dielectric thicknesses on the table, not after fan-out is finished.</p>
+<h2>Stacked vs staggered: where the next via lands</h2>
+<p>When a signal needs to travel through two or more build-up layers, each layer needs its own microvia. There are two ways to arrange them:</p>
+<ul>
+<li><strong>Staggered microvias</strong> offset each via from the one below, connected by a short trace or pad on the intermediate layer. The load path through the structure is spread out, and each via lands on solid copper.</li>
+<li><strong>Stacked microvias</strong> place each via directly on top of the one below, forming a column. This saves the most space — it is what allows via-in-pad fan-out under fine-pitch BGAs — but it concentrates mechanical stress in one column and requires the lower via to be filled and planarised so the upper via has a flat, solid target.</li>
+</ul>
+<p>Staggered is the more forgiving structure. Stacked is the denser one. Neither is automatically wrong, but stacked microvias demand more from the process: filled vias, flat caps, and tight registration between sequential lamination cycles. If your density allows staggering, staggering is usually the reliability-friendly default. If the design genuinely needs stacked vias — typically under a 0.4 or 0.5 mm pitch BGA — that requirement should be stated explicitly in the fabrication notes, including how many layers are stacked, so the build is planned as a filled-and-capped structure rather than discovered at DFM.</p>
+<h2>The target pad is half the joint</h2>
+<p>A microvia does not fail in the middle of its barrel as often as it fails at the interface with the target pad below. That interface is formed when plated copper meets the existing pad surface, and its quality depends on how clean and how large that pad is.</p>
+<p>Design rules that protect the interface:</p>
+<ul>
+<li><strong>Give the target pad real annular ring.</strong> The laser hole must land fully inside the pad with margin for registration between layers. A pad barely larger than the hole leaves no room for layer-to-layer shift, and a via that breaks out of its target pad is a reliability defect even if it passes electrical test.</li>
+<li><strong>Avoid landing microvias on thin or heavily etched copper</strong> where the pad surface may be uneven. The target layer&#x27;s copper weight and finish affect how the interface forms.</li>
+<li><strong>Do not route traces through the target pad area</strong> in ways that reduce the landing surface, and keep other vias&#x27; clearance from eating into the pad.</li>
+</ul>
+<p>Electrical test will catch an open microvia. It will not catch a weak interface that conducts today and cracks after two hundred thermal cycles. That is why target pad geometry matters more than test coverage for this failure mode.</p>
+<h2>Thermal stress: why microvias crack</h2>
+<p>Every time the board heats up — reflow, operation, a hot enclosure — the dielectric expands in the Z axis far more than copper does. A microvia is a short copper column embedded in that expanding dielectric, anchored to pads at both ends. Repeated expansion and contraction fatigues the column, particularly at the corners where the barrel meets the target pad. Materials with higher glass transition temperature expand less above Tg and generally stress vias less; FR-4 grades TG135, TG150 and TG170 behave differently here, which is one reason Tg selection belongs in the stackup discussion for HDI boards expected to see many thermal cycles or multiple reflow passes.</p>
+<p>Stacked columns feel this more than staggered vias because the column acts as one tall, stiff structure across several dielectric layers. Filled vias help by supporting the column and removing the void where a crack can start, which is why stacked constructions are normally specified as filled and capped rather than left open.</p>
+<h2>Common microvia mistakes</h2>
+<ul>
+<li><strong>Aspect ratio over 1:1</strong> because the build-up dielectric was chosen for impedance or cost without checking via depth against diameter.</li>
+<li><strong>Stacked vias drawn by default</strong> where staggering would have fitted, adding process complexity and stress for no density benefit.</li>
+<li><strong>Target pads sized to the hole</strong> with no registration margin, producing breakout that passes test and fails later.</li>
+<li><strong>Stacking requirement left unstated</strong>, so the fabricator prices and plans a staggered build and the mismatch surfaces at DFM or, worse, in production.</li>
+<li><strong>Microvias used where a mechanical blind via belongs</strong> — deeper layer jumps forced into laser vias instead of using the 0.15 mm mechanical drill capability.</li>
+<li><strong>No thermal thinking</strong>: high-Tg material, via fill and stack height never discussed for a board that will see lead-free reflow plus years of power cycling.</li>
+</ul>
+<h2>Microvia design checklist</h2>
+<ul>
+<li>[ ] Aspect ratio at or below 1:1 for every microvia layer, checked against actual dielectric thickness</li>
+<li>[ ] Stacked vs staggered decided per connection; staggering used wherever density allows</li>
+<li>[ ] Stacked columns specified as filled and capped, with stack height stated in fabrication notes</li>
+<li>[ ] Target pads with full annular ring plus registration margin on every landing layer</li>
+<li>[ ] Deeper connections moved to mechanical blind vias (0.15 mm minimum drill) instead of over-deep laser vias</li>
+<li>[ ] Laminate Tg (TG135, TG150 or TG170) chosen with reflow count and operating temperature in mind</li>
+<li>[ ] Microvia diameter, layer pairs and build-up sequence shown on the stackup drawing</li>
+<li>[ ] BGA fan-out reviewed so via-in-pad structures are filled, capped and planar</li>
+</ul>
+<h2>Design the column, not just the hole</h2>
+<p>A microvia looks like a hole in CAD, but in the finished board it is a plated mechanical joint. Keep the aspect ratio conservative, stagger where you can, fill and cap where you must stack, and give every via a target pad worth landing on. Those four habits remove most microvia reliability problems before fabrication starts.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers, stackup drawing showing the build-up sequence and microvia layer pairs, and fabrication notes to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks the package against the process before production starts: laser microvias down to 0.10 mm and mechanical drills from 0.15 mm, 3/3 mil trace and space, 1 to 30 layers, 0.15 to 7.0 mm finished thickness, copper up to 4 oz inner and 8 oz outer, panel size within 850 by 520 mm, PTFE and FR-4 materials including TG135, TG150 and TG170 grades. A package that passes goes to production as sent; a package with a gap gets a specific answer about what is missing, while the fix is still a file edit.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/blind-buried-vias-microvias/">Blind and buried vias and microvias</a></li>
+<li><a href="/articles/hdi-pcb-stackup-design/">HDI PCB stackup design</a></li>
+<li><a href="/articles/pcb-via-in-pad-filled-capped-vias/">Via-in-pad: filled and capped vias</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+<li><a href="/articles/pcb-gerber-file-preparation/">PCB Gerber file preparation</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>

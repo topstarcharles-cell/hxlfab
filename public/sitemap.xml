@@ -61,6 +61,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://hxlfab.com/articles/heavy-copper-pcb-design-rules/</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hxlfab.com/articles/heavy-copper-pcb-thermal-management/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -85,6 +91,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://hxlfab.com/articles/microvia-reliability-stacked-vs-staggered/</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hxlfab.com/articles/mixed-signal-pcb-stackup-design/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -104,6 +116,12 @@
   </url>
   <url>
     <loc>https://hxlfab.com/articles/pcb-copper-balance-warpage-flatness/</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hxlfab.com/articles/pcb-depanelization-v-score/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -194,6 +212,12 @@
   </url>
   <url>
     <loc>https://hxlfab.com/articles/pcb-via-in-pad-filled-capped-vias/</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hxlfab.com/articles/press-fit-hole-tolerance-plating/</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
