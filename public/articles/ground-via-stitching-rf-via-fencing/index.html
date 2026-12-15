@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ground Via Stitching and RF Via Fencing | HXLFAB</title>
+  <meta name="description" content="Ground via stitching and RF via fences tie copper pours together and contain fields. Spacing rules, placement patterns and mistakes to avoid.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/ground-via-stitching-rf-via-fencing/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="Ground Via Stitching and RF Via Fencing | HXLFAB"><meta property="og:description" content="Ground via stitching and RF via fences tie copper pours together and contain fields. Spacing rules, placement patterns and mistakes to avoid."><meta property="og:url" content="https://hxlfab.com/articles/ground-via-stitching-rf-via-fencing/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/ground-via-stitching-rf-via-fencing/#article","headline":"Ground Via Stitching and RF Via Fencing: Spacing Rules That Keep Return Currents Honest","description":"Ground via stitching and RF via fences tie copper pours together and contain fields. Spacing rules, placement patterns and mistakes to avoid.","url":"https://hxlfab.com/articles/ground-via-stitching-rf-via-fencing/","datePublished":"2026-12-15","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"Ground Via Stitching and RF Via Fencing: Spacing Rules That Keep Return Currents Honest","item":"https://hxlfab.com/articles/ground-via-stitching-rf-via-fencing/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Ground Via Stitching and RF Via Fencing: Spacing Rules That Keep Return Currents Honest</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>Ground Via Stitching and RF Via Fencing: Spacing Rules That Keep Return Currents Honest</h1><p class="lede">Ground via stitching and RF via fences tie copper pours together and contain fields. Spacing rules, placement patterns and mistakes to avoid.</p><p class="breadcrumbs">Published December 15, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>Ground vias are the cheapest component on a high-speed or RF board, and one of the most frequently placed by habit instead of by rule. Scatter too few and the ground pours on different layers stop behaving as one conductor: return currents detour, cavities between planes resonate, and an RF trace radiates into the rest of the board. Scatter them without a plan and you can perforate a reference plane into a slot antenna, or fence a trace so tightly that the fence itself detunes the line.</p>
+<p>Stitching and fencing are the same physical structure — a row or grid of vias tying ground copper together — used for two related jobs. This guide separates the jobs, gives the spacing arithmetic behind the usual rules of thumb, and lists the placement mistakes that show up in DFM and EMC reviews.</p>
+<h2>Two jobs: stitching pours, fencing fields</h2>
+<p><strong>Ground via stitching</strong> connects ground pours and planes on different layers so they sit at the same potential everywhere, not just where a component happens to ground. It matters most where a pour is separated from the main plane by routing channels, where a signal changes layers and its return current needs a nearby path to the new reference plane, and around board edges, where stitching suppresses edge radiation from the plane cavity.</p>
+<p><strong>RF via fencing</strong> is stitching arranged as a deliberate wall: two rows of ground vias running alongside an RF trace, around a connector launch, or around a shielded section. The fence approximates a continuous grounded boundary, confining the field of a microstrip or grounded coplanar waveguide and keeping energy out of the parallel-plate region between planes, where it can travel across the board and couple into unrelated circuits.</p>
+<p>Both jobs fail the same way when the vias are too far apart: at some frequency the gap between adjacent vias stops looking like a wall and starts looking like a slot.</p>
+<h2>The spacing rule and where it comes from</h2>
+<p>The standard rule is to space stitching and fence vias no farther apart than one twentieth of a wavelength at the highest frequency of concern — λ/20, with λ/10 as an absolute ceiling for less critical stitching. The wavelength that matters is the guided wavelength in the board material, which is shorter than in free space:</p>
+<p>λg = c / (f × √εeff)</p>
+<p>For a typical FR-4 construction, an effective permittivity around 3.2–4.2 is a reasonable planning figure for fields largely inside the laminate. That gives roughly:</p>
+<ul>
+<li><strong>2.4 GHz:</strong> λg ≈ 61–70 mm, so λ/20 ≈ 3.0–3.5 mm</li>
+<li><strong>5 GHz:</strong> λg ≈ 29–33 mm, so λ/20 ≈ 1.5–1.7 mm</li>
+<li><strong>10 GHz:</strong> λg ≈ 15–17 mm, so λ/20 ≈ 0.75–0.85 mm</li>
+<li><strong>28 GHz:</strong> λg ≈ 5.3–6.0 mm, so λ/20 ≈ 0.27–0.30 mm</li>
+</ul>
+<p>Two consequences follow. First, a fence pitch that is generous at 2.4 GHz is nearly transparent at 10 GHz, so the pitch must be set by the highest significant harmonic or the fastest edge, not the carrier alone. For digital signals, a common planning figure is the knee frequency, roughly 0.5 divided by the rise time; a 100 ps edge has significant energy to about 5 GHz whether the clock is fast or not. Second, at millimetre-wave frequencies the required pitch approaches fabrication limits, which is one reason such designs move to thinner dielectrics and laser microvias. HXLFAB&#x27;s published limits — laser microvias down to 0.10 mm and mechanical drills from 0.15 mm, with 3/3 mil trace and space — set the floor for how tight a fence can physically be drilled and routed.</p>
+<h2>Stitching pours and plane cavities</h2>
+<p>Where two ground planes face each other across a dielectric, the region between them is a cavity that can resonate. Stitching vias around the perimeter and across large open areas short the cavity walls together and push its resonances up and damp them. Practical placement:</p>
+<ul>
+<li><strong>Board perimeter:</strong> a stitching row inset from the board edge, following the outline, is cheap insurance against edge radiation. Keep the row clear of depanelization features and mounting hardware, and respect the fabricator&#x27;s copper-to-edge clearance.</li>
+<li><strong>Isolated pours:</strong> any ground pour island that connects to the main plane only through a narrow neck should be stitched directly, or removed. A floating or weakly tied pour is a resonant patch waiting for a frequency.</li>
+<li><strong>Layer transitions:</strong> when a high-speed signal changes layers, place a ground stitching via next to the signal via so the return current can change reference planes at the same point. Without it, the return current loops to the nearest ground connection and the loop radiates.</li>
+<li><strong>Around connectors and launches:</strong> stitch densely where RF enters the board. The connector ground, the launch ground and the plane must be one node at RF, not three nodes joined by inductance.</li>
+</ul>
+<p>Stitching density should follow the pour geometry, not a uniform grid sprayed over the whole board. A regular grid is easy to generate and easy to regret: it perforates reference planes under unrelated routing and can line up into rows that channel fields instead of blocking them.</p>
+<h2>Fencing an RF trace</h2>
+<p>For grounded coplanar waveguide, the fence is part of the transmission line: the top ground pours beside the trace must be tied to the reference plane below at a pitch set by the λ/20 rule, close enough to hold the pours at plane potential but not so close that via antipads in the plane merge into a slot under the trace. That last point is the classic fence failure — vias placed on both sides with large clearance holes in the inner plane can cut the very reference the trace depends on, raising impedance and radiation together.</p>
+<p>Placement guidance that holds up in review:</p>
+<ul>
+<li><strong>Offset the two rows.</strong> Stagger vias on opposite sides of the trace by half a pitch rather than mirroring them; the field sees a more continuous wall and antipads do not align across the trace.</li>
+<li><strong>Keep the fence symmetric</strong> where the line impedance was calculated assuming symmetric grounds. A fence on one side only is a different transmission line from the one that was simulated.</li>
+<li><strong>Close the ends.</strong> A fence that stops short at a bend, a tee or a component pad leaves a gap exactly where fields are least contained. Carry the fence around discontinuities, and stitch the ground pads of matching components into the same wall.</li>
+<li><strong>Mind the via size.</strong> Fence vias carry displacement current, not DC load, so diameter is chosen for pitch and manufacturability rather than ampacity. A finished hole in the 0.20–0.30 mm range is a common choice where the pitch allows; smaller laser microvias suit tight HDI fences.</li>
+</ul>
+<h2>Materials and stackup interaction</h2>
+<p>Fencing works best when the stackup gives it a solid reference to tie to. On PTFE-based RF layers the lower permittivity lengthens λg, which relaxes the pitch slightly for the same frequency — but PTFE constructions are often thin, so via aspect ratio and registration, not pitch, become the binding constraints. Hybrid stackups that put RF layers over FR-4 need the fence to continue through the material transition without a gap at the bondply. HXLFAB builds 1 to 30 layers in PTFE and FR-4, including TG135, TG150 and TG170 grades, with finished thickness from 0.15 to 7.0 mm and panels up to 850 by 520 mm, so the fence geometry should be reviewed against the actual stackup rather than a generic one.</p>
+<h2>Common stitching and fencing mistakes</h2>
+<ul>
+<li><strong>Pitch set by the carrier, not the harmonics.</strong> The fence contains the fundamental and leaks everything above it.</li>
+<li><strong>Antipads merging into a slot</strong> in the reference plane under an RF trace, caused by oversized clearances or vias placed too close to the line.</li>
+<li><strong>Stitching grid sprayed uniformly</strong> across the board, perforating planes under high-speed routing that needed them solid.</li>
+<li><strong>Floating pours</strong> left unstitched because they are &quot;only ground&quot; — at RF they are antennas with a ground label.</li>
+<li><strong>No stitching via at signal layer transitions</strong>, forcing return currents into large radiating loops.</li>
+<li><strong>Fence gaps at bends, tees and launches</strong>, where containment matters most.</li>
+<li><strong>Perimeter stitching colliding with depanelization</strong> or mounting holes, so the row is deleted late in layout and never replaced.</li>
+</ul>
+<h2>Ground stitching and via fence checklist</h2>
+<ul>
+<li>[ ] Highest frequency of concern set from harmonics or edge rate, not carrier alone</li>
+<li>[ ] Fence and stitching pitch at or below λg/20 at that frequency, using the laminate&#x27;s effective permittivity</li>
+<li>[ ] Every ground pour stitched to the main plane or removed — no floating copper</li>
+<li>[ ] Ground stitching via beside every high-speed signal layer transition</li>
+<li>[ ] Fence rows staggered, symmetric where impedance assumes it, and closed around bends and launches</li>
+<li>[ ] Via antipads checked so clearances do not merge into slots in the reference plane</li>
+<li>[ ] Perimeter stitching placed clear of depanelization, mounting and copper-to-edge rules</li>
+<li>[ ] Via diameter and pitch checked against drilling limits for the chosen construction</li>
+</ul>
+<h2>Cheap vias, expensive omissions</h2>
+<p>Stitching and fencing cost almost nothing at fabrication — the vias are drilled in the same pass as everything else — but retrofitting them after an EMC failure means a new layout, a new board and a new test slot. The design work is deciding the frequency you are containing, doing the λ/20 arithmetic once, and placing vias where return currents and fields actually go.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers, stackup and fabrication drawing to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks the package before production starts: 1 to 30 layers, 0.15 to 7.0 mm finished thickness, mechanical drills from 0.15 mm and laser microvias down to 0.10 mm, 3/3 mil trace and space, copper up to 4 oz inner and 8 oz outer, panel size within 850 by 520 mm, PTFE and FR-4 materials including TG135, TG150 and TG170 grades. A package that passes goes to production as sent; a package with a gap gets a specific answer about what is missing, while the fix is still a file edit.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/high-frequency-pcb/">High-frequency PCB capabilities</a></li>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/impedance-controlled-pcb/">Impedance-controlled PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/rf-ptfe-pcb-material-selection/">RF and PTFE material selection</a></li>
+<li><a href="/articles/mixed-signal-pcb-stackup-design/">Mixed-signal PCB stackup design</a></li>
+<li><a href="/articles/high-speed-pcb-signal-integrity/">High-speed PCB signal integrity</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
