@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thermal Vias Under QFN Exposed Pads | HXLFAB</title>
+  <meta name="description" content="Thermal vias carry heat from a QFN exposed pad into the board. Via size, pitch, tenting, filling and solder-mask rules that limit voiding.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/qfn-thermal-vias-exposed-pad/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="Thermal Vias Under QFN Exposed Pads | HXLFAB"><meta property="og:description" content="Thermal vias carry heat from a QFN exposed pad into the board. Via size, pitch, tenting, filling and solder-mask rules that limit voiding."><meta property="og:url" content="https://hxlfab.com/articles/qfn-thermal-vias-exposed-pad/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/qfn-thermal-vias-exposed-pad/#article","headline":"Thermal Vias Under a QFN Exposed Pad: Design Rules That Move Heat Without Stealing Solder","description":"Thermal vias carry heat from a QFN exposed pad into the board. Via size, pitch, tenting, filling and solder-mask rules that limit voiding.","url":"https://hxlfab.com/articles/qfn-thermal-vias-exposed-pad/","datePublished":"2026-12-14","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"Thermal Vias Under a QFN Exposed Pad: Design Rules That Move Heat Without Stealing Solder","item":"https://hxlfab.com/articles/qfn-thermal-vias-exposed-pad/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Thermal Vias Under a QFN Exposed Pad: Design Rules That Move Heat Without Stealing Solder</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>Thermal Vias Under a QFN Exposed Pad: Design Rules That Move Heat Without Stealing Solder</h1><p class="lede">Thermal vias carry heat from a QFN exposed pad into the board. Via size, pitch, tenting, filling and solder-mask rules that limit voiding.</p><p class="breadcrumbs">Published December 14, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>A QFN has no leads to carry heat away. Almost all of the thermal path runs through the exposed pad on the underside of the package, into the copper pad it solders to, and from there into the board. That makes the array of thermal vias under the pad one of the most consequential details in the whole layout: too few or too small, and the junction runs hot no matter how good the heatsink is; too large or left open, and the vias drink the solder paste during reflow, leaving voids, a tilted package, or a pad that is thermally worse than a smaller, well-sealed array.</p>
+<p>This guide covers how to size and arrange the array, how to protect the vias so they do not wick solder, and what to specify so fabrication and assembly both get the structure you designed.</p>
+<h2>How heat actually leaves the pad</h2>
+<p>Heat crosses three interfaces before it spreads in the board: from the die into the package pad, through the solder joint into the board pad, and down the via barrels into inner and bottom copper. The solder joint and the vias are in series, so a voided joint hurts as much as a sparse via array. A solid, well-wetted joint over a moderate number of vias beats a voided joint over a dense field of open holes.</p>
+<p>Each via conducts mainly through its copper barrel wall, not through the air or resin in the hole. That has two practical consequences. First, barrel copper thickness matters as much as hole diameter — a plated barrel is a tube, and its cross-section sets the conduction. Second, connecting the vias directly to solid inner ground or power planes is what turns the array into a heat spreader; vias that land on isolated copper islands, or connect through thermal-relief spokes, add far less than their count suggests. For thermal vias under an exposed pad, use direct plane connections, not reliefs: reliefs exist to make hand soldering easier, and nobody hand-solders an exposed pad.</p>
+<p>Copper weight helps everywhere in this path. Thicker outer copper spreads heat sideways from the pad, and heavier inner planes carry it away from the via field. Where a design is thermally marginal, moving from standard copper toward heavier weights is often a cheaper fix than adding layers — HXLFAB builds copper up to 4 oz on inner layers and 8 oz on outer layers, across 1 to 30 layers.</p>
+<h2>Via diameter, count and pitch</h2>
+<p>There is no universal array; the package datasheet&#x27;s recommended land pattern is the starting point, and the via field should fit inside the exposed-pad footprint with sensible clearance from the pad edge so solder mask and routing are not compromised. As general engineering practice:</p>
+<ul>
+<li><strong>Diameter:</strong> smaller vias wick less solder and fit more densely; larger vias conduct more per hole but steal more paste and are harder to seal. Many QFN designs use finished holes in roughly the 0.20–0.30 mm range for thermal vias. HXLFAB&#x27;s published limits — mechanical drills from 0.15 mm and laser microvias down to 0.10 mm — leave room on either side of that range, but the choice should follow the package guidance and your assembler&#x27;s voiding limits, not the factory minimum.</li>
+<li><strong>Pitch:</strong> a regular grid around 0.8–1.2 mm pitch is common for mid-size QFNs, scaled to the pad. Crowding vias closer than the fabricator&#x27;s hole-to-hole and annular-ring rules allow buys little thermally and can weaken the pad.</li>
+<li><strong>Count:</strong> fill the pad area the datasheet allows rather than placing a token row. Thermal resistance falls with each added parallel path, with diminishing returns once the inner plane spreading resistance dominates.</li>
+<li><strong>Symmetry:</strong> keep the array symmetric under the pad. An asymmetric field can tilt the package during reflow and concentrates both heat and solder voids on one side.</li>
+</ul>
+<p>If the pad is also a ground connection — the usual case — the same vias serve electrical grounding, which is another reason to tie them straight into a solid ground plane and to keep that plane unbroken under the device.</p>
+<h2>Tenting, plugging, filling: stopping solder wicking</h2>
+<p>An open via under the pad is a capillary path. During reflow, molten solder is pulled down the barrel, starving the joint above it. IPC-4761 defines the standard via-protection types; the ones that matter here are:</p>
+<ul>
+<li><strong>Tenting</strong> — solder mask covers the via opening. Tenting on the bottom side only still leaves the top opening under the pad, so solder can enter from above. Tenting both sides can trap air and flux volatiles that expand during reflow. Mask tents over larger holes can also rupture or leave pinholes, so tenting alone is the weakest seal.</li>
+<li><strong>Plugging</strong> — the hole is filled with solder mask or a plugging material, typically from one side. Better sealing than a tent, but plug depth and voids inside the hole vary, and the top surface may not be flat enough to treat as pad copper.</li>
+<li><strong>Filling and capping</strong> — the via is filled (commonly with epoxy or conductive fill) and plated over, giving a flat, solderable copper surface continuous with the pad. This is the cleanest thermal and assembly result: no wicking path, no void source, full pad area for the joint. It is also an added process, so confirm availability and cost impact with your fabricator during the DFM review rather than assuming it — and call it out explicitly on the fabrication drawing, because a fabricator cannot guess which vias need it.</li>
+</ul>
+<p>Whichever protection you choose, state it per via type on the drawing and in the CAD via definition, and make sure the solder-mask openings match the intent: mask should clear the pad area the package solders to, without leaving a ring of exposed, unprotected via openings at the pad edge.</p>
+<h2>Solder paste, voiding and the assembly side</h2>
+<p>Fabrication sets up the joint; the stencil decides how much solder is in it. A single large aperture over the whole pad traps flux volatiles and voids badly. Standard practice — reflected in IPC-7093 guidance for bottom-termination components — is to segment the paste aperture into a window-pane pattern with coverage well below 100 percent of the pad area, leaving channels for volatiles to escape. If your assembler reports high voiding under QFNs, the fix is usually a combination: sealed or filled vias, segmented apertures, and a reflow profile with enough soak for outgassing. Changing only one of the three often disappoints.</p>
+<p>Agree on a voiding criterion with your assembler before production, not after. X-ray inspection is the practical way to measure voiding under an exposed pad, since the joint is invisible optically; decide what void percentage triggers a process change while the design can still move.</p>
+<h2>Board-level details that help or hurt</h2>
+<ul>
+<li><strong>Bottom-side copper:</strong> the vias need somewhere to deliver heat. A solid bottom pour under the device, stitched to the same net, spreads heat and gives a heatsink or chassis a landing area. Keep bottom solder mask and silkscreen decisions consistent with any thermal interface material you plan to use.</li>
+<li><strong>Board thickness:</strong> a thinner board shortens the via barrels and lowers their thermal resistance, but stiffness and warpage limits apply. HXLFAB builds finished thicknesses from 0.15 to 7.0 mm; the thermal optimum is rarely the thickness you should order without checking assembly and mechanical constraints.</li>
+<li><strong>Material Tg:</strong> power devices that run hot for years argue for a higher-Tg laminate. FR-4 grades TG135, TG150 and TG170 are all in HXLFAB&#x27;s published material set — match the grade to the sustained board temperature near the device, not just to the reflow peak.</li>
+<li><strong>Keep-outs:</strong> keep unrelated traces and plane splits out from under the pad. A split in the ground plane beneath the via field forces both return current and heat around the gap.</li>
+</ul>
+<h2>Common QFN thermal-via mistakes</h2>
+<ul>
+<li><strong>Open, unprotected vias under the pad</strong>, wicking solder and voiding the joint they were meant to cool.</li>
+<li><strong>Thermal-relief connections</strong> on thermal vias, throttling the path into the inner planes.</li>
+<li><strong>Copying the datasheet land pattern but shrinking the via field</strong> to make routing easier, then chasing the temperature problem with a bigger heatsink.</li>
+<li><strong>Tenting specified without checking hole size</strong>, so mask tents rupture over holes too large to bridge reliably.</li>
+<li><strong>No via-protection callout on the fabrication drawing</strong>, leaving the fabricator to apply a default that may not match the assembly process.</li>
+<li><strong>Full-coverage paste aperture</strong> over the pad, guaranteeing voids no via design can compensate for.</li>
+</ul>
+<h2>QFN thermal-via design checklist</h2>
+<ul>
+<li>[ ] Via array follows the package datasheet land pattern, symmetric under the exposed pad</li>
+<li>[ ] Finished via diameter and pitch chosen for the pad size, not the factory minimum</li>
+<li>[ ] Vias connect directly to solid inner planes — no thermal reliefs</li>
+<li>[ ] Via protection (tented, plugged, or filled and capped) specified per IPC-4761 type on the drawing</li>
+<li>[ ] Solder-mask openings match the pad and via-protection intent</li>
+<li>[ ] Bottom copper pour provided where the vias deliver heat</li>
+<li>[ ] Copper weight, board thickness and laminate Tg matched to the thermal load</li>
+<li>[ ] Paste aperture segmented (window-pane) with the assembler; voiding criterion and X-ray check agreed</li>
+</ul>
+<h2>The pad is the heatsink interface</h2>
+<p>On a QFN, the exposed pad, its solder joint and the via field beneath it are one thermal component that you design, your fabricator builds and your assembler solders. Get the array dense enough, seal the vias against wicking, tie them into solid copper, and the package&#x27;s rated thermal performance becomes achievable on a real board. Leave the vias open or relieved, and no heatsink downstream can recover what the joint lost.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers and fabrication drawing, with the thermal-via protection type called out, to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks the package before production starts: 1 to 30 layers, 0.15 to 7.0 mm finished thickness, mechanical drills from 0.15 mm and laser microvias down to 0.10 mm, 3/3 mil trace and space, copper up to 4 oz inner and 8 oz outer, panel size within 850 by 520 mm, PTFE and FR-4 materials including TG135, TG150 and TG170 grades. A package that passes goes to production as sent; a package with a gap gets a specific answer about what is missing, while the fix is still a file edit.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/heavy-copper-pcb/">Heavy copper PCB capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/heavy-copper-pcb-thermal-management/">Heavy copper thermal management</a></li>
+<li><a href="/articles/pcb-via-in-pad-filled-capped-vias/">Via-in-pad: filled and capped vias</a></li>
+<li><a href="/articles/pcb-solder-mask-silkscreen/">PCB solder mask and silkscreen</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
