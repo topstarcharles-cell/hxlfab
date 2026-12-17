@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Creepage and Clearance Guide | HXLFAB</title>
+  <meta name="description" content="PCB creepage and clearance explained: pollution degree, material group, slots, coating and the spacing checks high-voltage designs need before fabrication.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/pcb-creepage-clearance-high-voltage/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="PCB Creepage and Clearance Guide | HXLFAB"><meta property="og:description" content="PCB creepage and clearance explained: pollution degree, material group, slots, coating and the spacing checks high-voltage designs need before fabrication."><meta property="og:url" content="https://hxlfab.com/articles/pcb-creepage-clearance-high-voltage/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/pcb-creepage-clearance-high-voltage/#article","headline":"PCB Creepage and Clearance for High Voltage: Spacing That Survives Certification","description":"PCB creepage and clearance explained: pollution degree, material group, slots, coating and the spacing checks high-voltage designs need before fabrication.","url":"https://hxlfab.com/articles/pcb-creepage-clearance-high-voltage/","datePublished":"2026-12-17","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"PCB Creepage and Clearance for High Voltage: Spacing That Survives Certification","item":"https://hxlfab.com/articles/pcb-creepage-clearance-high-voltage/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / PCB Creepage and Clearance for High Voltage: Spacing That Survives Certification</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>PCB Creepage and Clearance for High Voltage: Spacing That Survives Certification</h1><p class="lede">PCB creepage and clearance explained: pollution degree, material group, slots, coating and the spacing checks high-voltage designs need before fabrication.</p><p class="breadcrumbs">Published December 17, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>A high-voltage board can work perfectly on the bench and still fail certification — or worse, fail in the field months later — because two conductors were a millimetre too close. Creepage and clearance are the two spacing rules that govern that distance, and they are not interchangeable. Designing to one while ignoring the other is one of the most common reasons power supplies, motor drives, chargers and industrial controllers come back from the safety lab with a redesign attached.</p>
+<p>This guide explains what each term actually measures, which variables move the required distance, and the layout and fabrication choices that buy spacing back when the board is crowded.</p>
+<h2>Clearance is through air, creepage is along the surface</h2>
+<p><strong>Clearance</strong> is the shortest distance between two conductive parts measured through air. It protects against breakdown and arcing: if the electric field across an air gap gets strong enough, the air ionises and conducts. Clearance therefore depends mainly on the peak voltage the gap will see — including transients — and on air pressure, since thinner air breaks down more easily.</p>
+<p><strong>Creepage</strong> is the shortest distance between two conductive parts measured along the surface of the insulating material. It protects against tracking: over time, dust, moisture and contamination on the surface can carbonise into a conductive path, especially under DC or sustained AC stress. Creepage depends on the working voltage, how dirty and damp the environment is, and how resistant the board material is to tracking.</p>
+<p>A useful mental model: clearance is a lightning problem, creepage is a slow corrosion problem. A gap can pass a one-minute hi-pot test (clearance) and still track across the surface after a year in a humid enclosure (creepage). Both distances must be satisfied independently, for every pair of conductors at different potentials — including pads, vias, test points, mounting hardware and the board edge.</p>
+<h2>The variables that set the required distance</h2>
+<p>Safety standards such as IEC 60664 (insulation coordination) and product standards built on it turn spacing into a table lookup, but the inputs to that lookup are design decisions:</p>
+<ul>
+<li><strong>Working voltage and transients.</strong> Creepage tables use the RMS or DC working voltage; clearance tables use the impulse voltage the insulation must withstand. A 230 V mains input with a high overvoltage category can demand far more clearance than the nominal voltage suggests.</li>
+<li><strong>Insulation type.</strong> Functional insulation only needs the circuit to work. Basic insulation protects against shock if one layer fails. Reinforced (or double) insulation — the barrier between mains and a user-touchable output — typically requires roughly double the basic-insulation distances. This single classification decision often dominates the layout.</li>
+<li><strong>Pollution degree.</strong> Pollution degree 1 is a clean, sealed environment; degree 2 (the usual assumption inside equipment) allows occasional condensation; degree 3 allows conductive pollution or persistent moisture. Higher pollution degree means longer creepage, sometimes dramatically so.</li>
+<li><strong>Material group and CTI.</strong> The comparative tracking index (CTI) of the laminate rates its resistance to surface tracking. Standard FR-4 grades sit in the middle material groups; a higher-CTI laminate can legitimately shorten required creepage, while an unknown material forces the most conservative assumption.</li>
+<li><strong>Altitude.</strong> Above roughly 2,000 m, clearance must be increased or corrected because air density falls.</li>
+</ul>
+<p>IPC-2221 gives conductor-spacing guidance for general design, and it is a reasonable starting point for functional spacing inside a circuit. It is not a substitute for the product safety standard that will certify the equipment. When the two disagree, the safety standard wins.</p>
+<h2>Layout techniques that recover spacing</h2>
+<p>When the required creepage does not fit, there are legitimate ways to get it back — and one popular way that does not work.</p>
+<p><strong>Milled slots.</strong> Cutting a slot in the board between two conductors forces the creepage path to travel down one side of the slot and up the other, adding roughly twice the slot width (plus its depth contribution) to the surface distance without moving the components. Slots are the standard trick under optocouplers, transformers and relay pins crossing an isolation barrier. The slot must be wide enough to manufacture cleanly and to stop solder or contamination bridging it — sub-millimetre slots are easily defeated — and the remaining board strength and panelisation must still work.</p>
+<p><strong>Keep-outs and copper discipline.</strong> Define the isolation barrier as a keep-out on every layer, including inner planes, silkscreen-adjacent test points and mounting holes. Inner-layer copper under a surface barrier shortens the effective insulation through the laminate and is a classic review finding. Creepage is measured in three dimensions: around component bodies, under connectors, and across the board edge to a metal chassis.</p>
+<p><strong>Component selection.</strong> Isolation components carry their own creepage ratings: a wide-body optocoupler or a transformer with margin tape exists precisely because the package, not the board, is often the limiting surface. Choosing the component after layout usually means the barrier cannot be fixed by layout alone.</p>
+<p><strong>Conformal coating and potting.</strong> A qualified coating system can, under the applicable standard, justify reduced creepage or a lower pollution degree — but only if the coating process is controlled, specified and part of the certification. Coating applied as an afterthought, with no process control, earns no spacing credit.</p>
+<p><strong>What does not count: solder mask.</strong> Standard solder mask is not recognised as safety insulation in most standards. It may improve tracking resistance in practice, but you generally cannot claim creepage credit for it, and mask openings, scratches and registration tolerances mean the copper underneath must be spaced as if the mask were not there.</p>
+<h2>Fabrication details that interact with spacing</h2>
+<p>Spacing is drawn in CAD, but it is delivered by the fabricator, and several manufacturing realities eat into the nominal gap:</p>
+<ul>
+<li><strong>Etch and registration tolerance.</strong> Finished copper is not exactly where the Gerber drew it. A design that sits exactly on a table value has no margin for etching variation, layer registration or solder-mask encroachment. Leave a deliberate margin — even 0.2 to 0.5 mm — above the minimum on safety barriers.</li>
+<li><strong>Board edge and routing.</strong> Copper-to-edge clearance matters twice: the router tolerance can expose or narrow edge copper, and the enclosure or chassis may sit close to that edge. Specify copper pullback from the board outline on high-voltage edges.</li>
+<li><strong>Slots and cutouts.</strong> A creepage slot is a routed feature with its own width and position tolerances. Put its width and position on the fabrication drawing as a controlled dimension, not just a Gerber shape, so it is inspected as a safety feature.</li>
+<li><strong>Material specification.</strong> If the design relies on a particular laminate family or Tg grade for tracking or temperature reasons, the drawing must say so. HXLFAB builds in FR-4 including TG135, TG150 and TG170 grades, as well as PTFE, across 1 to 30 layers — but the grade on the drawing is what production will build to.</li>
+<li><strong>Cleanliness.</strong> Flux residue and handling contamination are pollution the designer controls. If the creepage calculation assumes a clean board, the assembly and cleaning process has to deliver one.</li>
+</ul>
+<h2>Common high-voltage spacing mistakes</h2>
+<ul>
+<li><strong>Designing to clearance only,</strong> because the hi-pot test passed, while creepage quietly fails the standard&#x27;s table.</li>
+<li><strong>Forgetting inner layers,</strong> test points, programming headers and mounting screws that cross or shorten the isolation barrier.</li>
+<li><strong>Measuring pad-to-pad</strong> instead of worst-case copper-to-copper, including via pads, plane edges and component terminations.</li>
+<li><strong>Assuming solder mask or silkscreen adds insulation</strong> and claiming spacing credit for it.</li>
+<li><strong>Copying spacing from a previous certified product</strong> whose voltage, pollution degree or insulation class was different.</li>
+<li><strong>Leaving zero manufacturing margin</strong> above the table minimum on a safety barrier.</li>
+</ul>
+<h2>High-voltage spacing checklist</h2>
+<ul>
+<li>[ ] Every insulation barrier classified: functional, basic or reinforced, with working and impulse voltages stated</li>
+<li>[ ] Pollution degree, material group (CTI) and altitude assumptions recorded with the design</li>
+<li>[ ] Creepage and clearance checked separately, copper-to-copper, on all layers including inner planes and board edges</li>
+<li>[ ] Isolation components selected for package creepage before layout is frozen</li>
+<li>[ ] Slots, where used, dimensioned on the fabrication drawing and wide enough to manufacture and stay unbridged</li>
+<li>[ ] No spacing credit claimed for solder mask; coating credit claimed only with a controlled, certified process</li>
+<li>[ ] Manufacturing margin left above table minimums for etch, registration and routing tolerances</li>
+<li>[ ] Laminate family and Tg grade specified on the drawing when the design depends on them</li>
+</ul>
+<h2>Spacing is a certification decision, not a layout preference</h2>
+<p>Creepage and clearance are cheapest at schematic time, when insulation class, component packages and board outline are still choices. HXLFAB&#x27;s published envelope — 1 to 30 layers, 3/3 mil trace and space, laser microvias down to 0.10 mm, mechanical drills from 0.15 mm, finished thickness from 0.15 to 7.0 mm, copper up to 4 oz inner and 8 oz outer, panels up to 850 by 520 mm, in PTFE and FR-4 including TG135, TG150 and TG170 grades — is the manufacturing space inside which a high-voltage layout has to fit. Note that 3/3 mil is a fabrication minimum, not a high-voltage spacing recommendation: safety distances are set by your product standard and will usually be far larger.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers, stackup and fabrication drawing to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks the package before production starts. For a high-voltage design, mark the isolation barriers and any creepage slots on the drawing; a package that passes goes to production as sent, and a package with a gap gets a specific answer about what is missing, while the fix is still a file edit.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+<li><a href="/articles/pcb-solder-mask-silkscreen/">Solder mask and silkscreen</a></li>
+<li><a href="/articles/pcb-manufacturing-tolerances-annular-ring-drill-routing/">Manufacturing tolerances: annular ring, drill and routing</a></li>
+<li><a href="/articles/pcb-fr4-tg-grade-comparison/">FR-4 Tg grade comparison</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
