@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laser vs Mechanical PCB Drilling Guide | HXLFAB</title>
+  <meta name="description" content="Laser vs mechanical PCB drilling compared: hole size, depth, aspect ratio, materials and cost drivers, plus how to specify small holes that manufacture cleanly.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/laser-vs-mechanical-pcb-drilling/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="Laser vs Mechanical PCB Drilling Guide | HXLFAB"><meta property="og:description" content="Laser vs mechanical PCB drilling compared: hole size, depth, aspect ratio, materials and cost drivers, plus how to specify small holes that manufacture cleanly."><meta property="og:url" content="https://hxlfab.com/articles/laser-vs-mechanical-pcb-drilling/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/laser-vs-mechanical-pcb-drilling/#article","headline":"Laser vs Mechanical PCB Drilling: How to Choose for Small Holes","description":"Laser vs mechanical PCB drilling compared: hole size, depth, aspect ratio, materials and cost drivers, plus how to specify small holes that manufacture cleanly.","url":"https://hxlfab.com/articles/laser-vs-mechanical-pcb-drilling/","datePublished":"2026-12-18","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"Laser vs Mechanical PCB Drilling: How to Choose for Small Holes","item":"https://hxlfab.com/articles/laser-vs-mechanical-pcb-drilling/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Laser vs Mechanical PCB Drilling: How to Choose for Small Holes</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>Laser vs Mechanical PCB Drilling: How to Choose for Small Holes</h1><p class="lede">Laser vs mechanical PCB drilling compared: hole size, depth, aspect ratio, materials and cost drivers, plus how to specify small holes that manufacture cleanly.</p><p class="breadcrumbs">Published December 18, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>Every small hole in a PCB is made one of two ways: a spinning carbide drill bit, or a focused laser pulse that vaporises material. The choice is not a matter of which technology is &quot;better.&quot; It is decided by hole diameter, hole depth, which layers the hole connects, and what the hole has to survive afterwards. Get it wrong and the consequences show up as broken drills and rough hole walls, microvias that crack in reflow, or a stackup that has to be redesigned after the DFM review.</p>
+<p>This guide compares the two processes where it matters to a designer, and gives the specification habits that keep small holes manufacturable.</p>
+<h2>What each process actually does</h2>
+<p><strong>Mechanical drilling</strong> uses a rotating tungsten-carbide bit, guided by the drill file, that cuts through the panel. It is a through-process by nature: the bit enters one face and exits the other, so a mechanical hole normally spans the full board thickness, or a defined sub-stack in a blind/buried via build. Bits come in discrete diameters, wear with every hit, and get smaller and more fragile as diameter drops. Below a certain size, breakage, wander and hole-wall roughness rise sharply.</p>
+<p><strong>Laser drilling</strong> uses focused UV or CO2 laser pulses to ablate resin and glass (and, with UV, thin copper) layer by layer. Because energy is delivered without contact, there is no bit to break, and depth can be stopped on an inner copper target pad. That is what makes the blind microvia possible: a small hole connecting only the outer layer to the first inner layer. The trade-off is that a laser removes material slowly, hole by hole and pulse by pulse, so it suits shallow, small holes — not deep holes through a thick board.</p>
+<p>HXLFAB&#x27;s published envelope puts numbers on this split: laser microvias down to 0.10 mm, and mechanical drills from 0.15 mm. Those are minimums, not recommendations — the sections below explain when designing at the minimum is wise and when it is not.</p>
+<h2>The deciding factor: diameter versus depth</h2>
+<p>The single most useful number is <strong>aspect ratio</strong>: hole depth divided by hole diameter.</p>
+<ul>
+<li>A laser microvia typically connects one dielectric layer, often around 0.05 to 0.10 mm thick, with a diameter of similar size. Keeping the microvia aspect ratio near or below about 1:1 gives the plating chemistry a hole it can actually coat: the walls are short, the target pad is reachable, and copper throw into the hole stays reliable.</li>
+<li>A mechanical through-hole in a 1.6 mm board with a 0.20 mm drill has an aspect ratio of 8:1. That is routine for mechanical drilling and plating, but it is far beyond what a laser should be asked to ablate through mixed copper, glass and resin in one stack.</li>
+</ul>
+<p>So the first design question is never &quot;laser or mechanical?&quot; in the abstract. It is: how deep is this hole, and what diameter does the routing need? Shallow and small points to laser. Full-thickness points to mechanical, with diameter chosen so the aspect ratio stays in a range your fabricator plates reliably — which rises with board thickness. A 0.15 mm mechanical drill that is comfortable in a 0.8 mm board is a very different proposition through a 3.2 mm board, even though the drill file looks identical.</p>
+<h2>Where each process wins</h2>
+<p><strong>Choose laser drilling when:</strong></p>
+<ul>
+<li>The hole is a blind microvia from an outer layer to the first inner layer (or a stacked/staggered microvia structure in an HDI build).</li>
+<li>Diameter must go below practical mechanical sizes to escape a fine-pitch BGA or fit via-in-pad.</li>
+<li>Registration to a small target pad matters more than hole depth; laser positioning on a captured target pad is precise, and there is no drill wander.</li>
+<li>The dielectric is thin and controlled, so ablation depth is predictable and the target pad stops the beam cleanly.</li>
+</ul>
+<p><strong>Choose mechanical drilling when:</strong></p>
+<ul>
+<li>The hole goes through the whole board: component leads, press-fit pins, mounting holes, plated through vias.</li>
+<li>Diameter is 0.15 mm or larger and the aspect ratio against finished thickness is reasonable.</li>
+<li>Hole-wall quality and plating thickness must carry current, thermal cycling or mechanical load — a drilled, desmeared, plated barrel is a robust structure.</li>
+<li>Volume of holes is high. A mechanical spindle drills many holes per second across a panel; laser time scales with every microvia, so thousands of unnecessary laser holes are a real cost and capacity driver.</li>
+</ul>
+<p>Most dense boards use both: laser microvias for the HDI fanout layers, mechanical drills for through vias and everything structural. The stackup drawing, not the drill file alone, is where that division of labour has to be explicit.</p>
+<h2>Hole quality: what can go wrong in each process</h2>
+<p><strong>Mechanical drilling</strong> defects are physical. A worn or overloaded bit leaves rough hole walls, glass-fibre protrusion and resin smear over inner-layer copper — smear that must be removed by desmear before plating, or the inner-layer connection is insulated by the very resin that should have been cleared. Small bits deflect, so hole position and roundness degrade, which eats the annular ring on inner layers. Entry and exit burrs, and nail-heading of inner copper foils, are controlled by feed, speed, entry/backing materials and bit life management.</p>
+<p><strong>Laser drilling</strong> defects are thermal and geometric. Too little energy leaves resin residue on the target pad, weakening the microvia connection; too much can damage the target pad or char surrounding resin. The classic laser microvia shape is slightly tapered — wider at the top than at the target — and that taper is normal, but an excessive taper or an undercut at the target makes plating coverage harder. Glass bundles in the dielectric ablate at a different rate from resin, so microvia formation is more predictable in thin, fine-weave or resin-rich dielectrics than in coarse glass styles.</p>
+<p>Neither list is a reason to avoid either process. Both are reasons the fabricator needs to know, before production, which holes are which — a drill file that mixes laser microvias and mechanical holes without a via table forces guesswork.</p>
+<h2>Materials and stackup interaction</h2>
+<p>Drilling choice cannot be separated from materials. PTFE-based laminates, used for RF work, drill and desmear differently from FR-4: PTFE smears readily and needs appropriate hole preparation before plating, while its softness changes bit behaviour. In a hybrid FR-4/PTFE stackup, which layers a hole passes through determines its preparation route. High-Tg FR-4 grades (TG135, TG150 and TG170 in HXLFAB&#x27;s published range) are generally more resistant to smear and thermal damage than standard-Tg material, which is one reason they appear in multilayer and lead-free assembly contexts.</p>
+<p>Copper weight matters too. Thick copper — HXLFAB publishes up to 4 oz inner and 8 oz outer — is harder on small mechanical bits and is not something a laser microvia should be asked to punch through as a thick outer layer. If a design combines heavy copper with fine HDI features, that tension belongs in the DFM conversation, not in a surprise after panelisation.</p>
+<h2>How to specify small holes so they manufacture cleanly</h2>
+<ul>
+<li><strong>Give a via table, not just drill files.</strong> For every hole type: finished diameter, drill diameter if different, layers connected, plated or non-plated, and whether it is laser or mechanical. Blind, buried and microvia structures must be unambiguous.</li>
+<li><strong>Specify finished hole size where it matters.</strong> Component and press-fit holes are functional diameters after plating; via diameters are usually drill sizes. Say which convention each hole uses.</li>
+<li><strong>Check aspect ratio against finished thickness.</strong> Board thickness from 0.15 to 7.0 mm is HXLFAB&#x27;s published range; the same 0.15 mm drill is trivial in the thin end and demanding in the thick end.</li>
+<li><strong>Size the target and capture pads for the process.</strong> Laser microvias need a target pad large enough to capture the beam and registration tolerance; mechanical holes need annular ring that survives drill wander and layer registration.</li>
+<li><strong>Do not default every via to the minimum.</strong> A 0.10 mm laser microvia or 0.15 mm mechanical drill used only where routing truly needs it is good design. Using the minimum everywhere raises cost, breakage and plating risk for no electrical benefit.</li>
+<li><strong>Call out hole preparation for difficult materials.</strong> PTFE and hybrid stackups should state the material per layer so desmear and plating preparation match the hole walls actually being produced.</li>
+</ul>
+<h2>Common small-hole mistakes</h2>
+<ul>
+<li><strong>Asking for a laser hole through the full board,</strong> or a mechanical blind hole with a depth tolerance no spindle can hold.</li>
+<li><strong>Microvia aspect ratio above about 1:1,</strong> leaving plating chemistry unable to coat the hole reliably.</li>
+<li><strong>Minimum drill diameter in a thick board</strong> without checking aspect ratio, then discovering plating voids or drill breakage in production.</li>
+<li><strong>No via table,</strong> so laser and mechanical holes, and their layer spans, have to be inferred from drill files.</li>
+<li><strong>Annular ring sized to nominal drill position,</strong> with no allowance for wander, registration and etch variation on inner layers.</li>
+<li><strong>Heavy copper and fine microvias in the same layer</strong> without discussing how the outer copper is opened for laser ablation.</li>
+</ul>
+<h2>Small-hole drilling checklist</h2>
+<ul>
+<li>[ ] Every hole classified: laser microvia, mechanical through, blind or buried, with layers connected</li>
+<li>[ ] Microvia diameter and dielectric thickness keep aspect ratio near or below about 1:1</li>
+<li>[ ] Mechanical drill diameters checked as aspect ratio against finished board thickness</li>
+<li>[ ] Finished vs drill diameter convention stated, especially for component and press-fit holes</li>
+<li>[ ] Target pads (laser) and annular rings (mechanical) sized with registration and wander allowance</li>
+<li>[ ] Material per layer stated, including PTFE or high-Tg FR-4 where hole preparation depends on it</li>
+<li>[ ] Minimum diameters used only where routing density requires them</li>
+<li>[ ] Via table included with Gerber/ODB++ data and fabrication drawing</li>
+</ul>
+<h2>Choose by geometry, then confirm by DFM</h2>
+<p>Laser and mechanical drilling are complementary tools divided mostly by geometry: shallow, small, layer-to-layer connections belong to the laser; full-thickness, structural and larger holes belong to the drill bit. HXLFAB&#x27;s published envelope — 1 to 30 layers, 3/3 mil trace and space, laser microvias down to 0.10 mm, mechanical drills from 0.15 mm, finished thickness from 0.15 to 7.0 mm, copper up to 4 oz inner and 8 oz outer, panels up to 850 by 520 mm, in PTFE and FR-4 including TG135, TG150 and TG170 grades — is the space in which that choice has to be made.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers, stackup, via table and fabrication drawing to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks the package before production starts. If your design mixes laser microvias with small mechanical drills, say so in the via table; a package that passes goes to production as sent, and a package with a gap gets a specific answer about what is missing, while the fix is still a file edit.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/blind-buried-vias-microvias/">Blind, buried vias and microvias</a></li>
+<li><a href="/articles/microvia-reliability-stacked-vs-staggered/">Microvia reliability: stacked vs staggered</a></li>
+<li><a href="/articles/pcb-manufacturing-tolerances-annular-ring-drill-routing/">Manufacturing tolerances: annular ring, drill and routing</a></li>
+<li><a href="/articles/pcb-gerber-file-preparation/">PCB Gerber file preparation</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
