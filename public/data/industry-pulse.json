@@ -7,14 +7,10 @@
     "currency": "USD",
     "unit": "metric ton",
     "frequency": "monthly",
-    "latest": 14507.97,
-    "latestPeriod": "2026-10-01",
-    "changePct": 15.8,
+    "latest": 13108.56,
+    "latestPeriod": "2026-11-01",
+    "changePct": 1.69,
     "trend": [
-      {
-        "date": "2026-03-01",
-        "value": 12528.71
-      },
       {
         "date": "2026-04-01",
         "value": 12890.69
@@ -42,6 +38,10 @@
       {
         "date": "2026-10-01",
         "value": 14507.97
+      },
+      {
+        "date": "2026-11-01",
+        "value": 13108.56
       }
     ],
     "source": {
