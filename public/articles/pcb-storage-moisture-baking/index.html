@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Storage, Moisture and Pre-Assembly Baking | HXLFAB</title>
+  <meta name="description" content="PCB storage and moisture control explained: shelf life by surface finish, humidity limits, and when and how to bake bare boards before assembly reflow.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/pcb-storage-moisture-baking/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="PCB Storage, Moisture and Pre-Assembly Baking | HXLFAB"><meta property="og:description" content="PCB storage and moisture control explained: shelf life by surface finish, humidity limits, and when and how to bake bare boards before assembly reflow."><meta property="og:url" content="https://hxlfab.com/articles/pcb-storage-moisture-baking/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/pcb-storage-moisture-baking/#article","headline":"PCB Storage, Moisture and Baking Before Assembly","description":"PCB storage and moisture control explained: shelf life by surface finish, humidity limits, and when and how to bake bare boards before assembly reflow.","url":"https://hxlfab.com/articles/pcb-storage-moisture-baking/","datePublished":"2026-12-21","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"PCB Storage, Moisture and Baking Before Assembly","item":"https://hxlfab.com/articles/pcb-storage-moisture-baking/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / PCB Storage, Moisture and Baking Before Assembly</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>PCB Storage, Moisture and Baking Before Assembly</h1><p class="lede">PCB storage and moisture control explained: shelf life by surface finish, humidity limits, and when and how to bake bare boards before assembly reflow.</p><p class="breadcrumbs">Published December 21, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>A bare board that solders perfectly the week it arrives can blister, delaminate or wet poorly after six months on a shelf — with no visible change in between. Two slow processes run the whole time a board sits in storage: the laminate absorbs moisture from the air, and the surface finish ages. Both are manageable, but only if storage and pre-assembly baking are treated as part of the process rather than an afterthought. IPC-1601, *Printed Board Handling and Storage Guidelines*, is the industry reference for exactly this, and this article distills the parts that matter on a production floor.</p>
+<h2>Why moisture in laminate is a reflow problem</h2>
+<p>FR-4 and most other PCB laminates are hygroscopic: the resin system and glass weave take up water vapor from ambient air until they reach equilibrium with the room. The amounts are small by weight, but reflow is unforgiving. When a board passes through a lead-free profile peaking around 245–260 °C, absorbed moisture tries to become steam inside a structure that cannot vent it fast enough. The pressure concentrates at the weakest interfaces — resin-to-copper, resin-to-glass, between prepreg layers — and the results are the classic moisture defects: measling and crazing, blistering under solder mask, delamination at board edges, and in severe cases barrel cracking in plated holes.</p>
+<p>Thicker, higher-layer-count boards carry more laminate volume and more internal interfaces, so they have both more moisture to absorb and more places for it to do damage. A thin two-layer board assembled a month after fabrication is rarely a moisture risk. A 3 mm, 16-layer board that sat unsealed through a humid summer is a different story. This is why storage discipline matters more as boards get thicker and more complex — exactly the direction most designs are moving.</p>
+<h2>The finish ages too: shelf life is finish-dependent</h2>
+<p>Moisture is only half the storage problem. The solderable finish on pads and holes oxidizes and interdiffuses over time, and each common finish has a different practical shelf life under decent storage conditions. Typical industry guidance looks like this:</p>
+<ul>
+<li><strong>OSP (organic solderability preservative)</strong> has the shortest window — commonly around 6 months, and the coating is also sensitive to handling and to repeated thermal excursions. OSP boards should be assembled promptly and handled with gloves.</li>
+<li><strong>Immersion silver</strong> tarnishes in sulfur-bearing air; around 6–12 months sealed is a common planning figure, less if packaging is opened.</li>
+<li><strong>Immersion tin</strong> grows copper-tin intermetallic at the interface, thinning the free tin layer; roughly 6–12 months is typical.</li>
+<li><strong>HASL / lead-free HASL</strong> is comparatively robust, often 12 months or more, because the finish is already a solder alloy layer.</li>
+<li><strong>ENIG</strong> is the most storage-tolerant of the common finishes — the gold layer protects the nickel beneath, and 12 months or longer is commonly cited, which is one reason ENIG suits boards that may wait between fabrication and assembly or see multiple assembly passes.</li>
+</ul>
+<p>These are planning numbers, not guarantees: actual shelf life depends on packaging, humidity, temperature and air quality in storage. The practical point is that finish selection and expected storage time belong in the same conversation. If a design will be built in batches over a year from one fabrication run, that argues for a storage-tolerant finish; if boards go straight to assembly, OSP&#x27;s shorter window costs nothing.</p>
+<h2>Storage conditions that actually help</h2>
+<p>Good bare-board storage is mostly about keeping the factory packaging intact and the room boring:</p>
+<ul>
+<li><strong>Keep boards sealed</strong> in their moisture-barrier packaging with desiccant until assembly. Every opening restarts moisture uptake and finish exposure; reseal with fresh desiccant if a pack is opened and only partly used.</li>
+<li><strong>Control the room.</strong> IPC-1601-style guidance centers on moderate temperature (roughly 20–25 °C) and relative humidity below about 50%, away from direct sunlight, heaters and exterior walls where condensation can form.</li>
+<li><strong>Store flat and supported.</strong> Boards leaning at an angle or stacked under weight can take a set, especially thin boards; warpage that was in specification at fabrication can drift in bad storage.</li>
+<li><strong>Handle with gloves and by the edges.</strong> Skin oils and salts attack OSP and immersion silver and leave residues that interfere with solder wetting and conformal coating adhesion.</li>
+<li><strong>Rotate stock first-in, first-out</strong> and label packs with fabrication date and finish, so shelf-life decisions are made from data rather than memory.</li>
+</ul>
+<p>None of this requires special equipment — a sealed pack, a dry room and date labels cover most of it. What causes trouble is the unsealed stack on an open shelf near a loading door.</p>
+<h2>When to bake, and how</h2>
+<p>Baking drives absorbed moisture out of the laminate before reflow. It is a recovery step for boards whose storage history is long or unknown, not a routine substitute for good storage. Common triggers for a bake-out include: packaging opened or damaged for an extended period, storage beyond the finish&#x27;s expected shelf life, visible humidity-indicator change where one is packed, high-layer-count or thick boards with unknown history, and any board that has already shown moisture symptoms such as blistering on a first article.</p>
+<p>Typical bare-board bake practice in the industry uses temperatures in the 105–125 °C range, with times scaled to board thickness and construction — a few hours for thin boards, up to a day or more for thick multilayer constructions. Exact profiles should follow IPC-1601 guidance and the laminate and finish suppliers&#x27; recommendations for the specific board, because the trade-offs are real:</p>
+<ul>
+<li><strong>Baking oxidizes finishes.</strong> Air baking accelerates the very finish aging you are trying to outrun, especially for OSP and immersion silver. Nitrogen-atmosphere baking reduces oxidation where available, and finish type should influence whether and how hot to bake.</li>
+<li><strong>Baking is not free for the laminate either.</strong> Repeated or excessive bake cycles add thermal history; bake once, correctly, rather than repeatedly.</li>
+<li><strong>Assemble promptly after baking.</strong> A baked board starts re-absorbing moisture as soon as it cools in room air. The usual practice is to assemble within a defined window after bake-out, or return boards to sealed dry storage if assembly slips.</li>
+<li><strong>Bake bare boards, not assemblies, unless the process is qualified for it.</strong> Baking a populated board is a different decision involving component moisture sensitivity levels (the MSL system for packaged parts), and the two should not be confused: MSL floor-life rules govern components, IPC-1601 governs the bare board.</li>
+</ul>
+<p>If boards have been stored well inside their shelf-life window, baking adds cost and finish risk for no benefit. The decision should be driven by storage history and board construction, not habit.</p>
+<h2>Design-side choices that reduce storage risk</h2>
+<p>Storage is an operations topic, but design and fabrication choices set how much risk there is to manage:</p>
+<ul>
+<li><strong>Choose the finish for the build pattern</strong>, as above — batch builds over a long period favor ENIG or HASL; immediate assembly opens every option.</li>
+<li><strong>Specify packaging expectations</strong> on the fabrication drawing or purchase order: sealed moisture-barrier packaging with desiccant, date labeling, and panel-level protection so boards are not handled individually before assembly.</li>
+<li><strong>Mind Tg and resin system for thick boards.</strong> Higher-Tg grades such as TG150 or TG170 are commonly chosen where thermal excursions — multiple reflows, rework, or a bake-out — are expected, though Tg selection should be driven by the whole thermal profile, not storage alone.</li>
+<li><strong>Plan panelization with storage in mind.</strong> Boards stored and assembled in panel form are handled less and supported better than loose singles.</li>
+</ul>
+<p>HXLFAB builds boards from 1 to 30 layers with 3/3 mil trace and space, 0.10 mm laser microvias, mechanical drills from 0.15 mm, finished thickness from 0.15 to 7.0 mm, copper up to 4 oz inner and 8 oz outer, panels up to 850 by 520 mm, in PTFE and FR-4 including TG135, TG150 and TG170 grades. Thick, high-layer-count constructions are exactly where a storage and bake plan pays for itself.</p>
+<h2>Storage and baking checklist</h2>
+<ul>
+<li>[ ] Fabrication date and surface finish labeled on every pack</li>
+<li>[ ] Boards kept sealed with desiccant until assembly; opened packs resealed with fresh desiccant</li>
+<li>[ ] Storage room moderate temperature, relative humidity below about 50%, no condensation risk</li>
+<li>[ ] Boards stored flat and supported, handled with gloves by the edges</li>
+<li>[ ] First-in, first-out rotation; shelf life checked against the finish type</li>
+<li>[ ] Bake-out decision based on storage history, thickness and layer count — per IPC-1601, not by habit</li>
+<li>[ ] Bake temperature and time matched to construction and finish; oxidation risk considered for OSP and immersion silver</li>
+<li>[ ] Assembly scheduled promptly after bake, or boards returned to sealed dry storage</li>
+<li>[ ] Finish selection reviewed against the expected time between fabrication and assembly</li>
+</ul>
+<h2>The cheapest bake is the one you never need</h2>
+<p>Moisture damage is frustrating because it is invisible until reflow, when it is expensive. Sealed packaging, a dry room, date labels and a finish chosen for the real build schedule prevent nearly all of it; a correctly specified bake-out recovers boards whose history is uncertain. Treat the time between fabrication and assembly as part of the process, and the boards will solder the way they did the week they were made.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers and fabrication drawing to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review can flag finish and construction choices that affect storage life and assembly yield before production starts. If your build pattern means boards will wait between fabrication and assembly, say so in the package; that detail changes the right finish recommendation.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/pcb-surface-finish-selection/">PCB surface finish selection</a></li>
+<li><a href="/articles/pcb-fr4-tg-grade-comparison/">FR-4 Tg grade comparison: TG135 vs TG150 vs TG170</a></li>
+<li><a href="/articles/pcb-copper-balance-warpage-flatness/">Copper balance, warpage and panel flatness</a></li>
+<li><a href="/articles/pcb-prototype-to-volume-transfer/">Prototype-to-volume transfer</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
