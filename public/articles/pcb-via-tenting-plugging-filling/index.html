@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Via Tenting, Plugging and Filling Guide | HXLFAB</title>
+  <meta name="description" content="Via tenting, plugging and filling compared: what each IPC-4761 type does, when solder wicking or via-in-pad demands more, and how to specify it clearly.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/pcb-via-tenting-plugging-filling/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="Via Tenting, Plugging and Filling Guide | HXLFAB"><meta property="og:description" content="Via tenting, plugging and filling compared: what each IPC-4761 type does, when solder wicking or via-in-pad demands more, and how to specify it clearly."><meta property="og:url" content="https://hxlfab.com/articles/pcb-via-tenting-plugging-filling/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/pcb-via-tenting-plugging-filling/#article","headline":"Via Tenting, Plugging and Filling: How to Specify Each One","description":"Via tenting, plugging and filling compared: what each IPC-4761 type does, when solder wicking or via-in-pad demands more, and how to specify it clearly.","url":"https://hxlfab.com/articles/pcb-via-tenting-plugging-filling/","datePublished":"2026-12-20","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"Via Tenting, Plugging and Filling: How to Specify Each One","item":"https://hxlfab.com/articles/pcb-via-tenting-plugging-filling/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / Via Tenting, Plugging and Filling: How to Specify Each One</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>Via Tenting, Plugging and Filling: How to Specify Each One</h1><p class="lede">Via tenting, plugging and filling compared: what each IPC-4761 type does, when solder wicking or via-in-pad demands more, and how to specify it clearly.</p><p class="breadcrumbs">Published December 20, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>&quot;Tent the vias&quot; is one of the most casually written notes on fabrication drawings — and one of the most ambiguous. Tenting, plugging and filling are three different processes with different costs, different reliability profiles and different failure modes. A via that only needs to stay out of trouble during wave soldering is fine tented. A via sitting inside a BGA pad needs to be filled and capped. Specifying the wrong one either wastes money or, worse, ships a board that solders badly.</p>
+<p>IPC-4761, *Design Guide for Protection of Printed Board Via Structures*, gives the industry a shared vocabulary for exactly this decision. This guide walks through the options in plain terms and shows how to call them out so the fabricator builds what you actually intended.</p>
+<h2>The three processes, in plain terms</h2>
+<p><strong>Tenting</strong> means solder mask is applied over the via hole, bridging across the opening like a tent over a pit. Nothing goes inside the barrel. The mask film may be intact on both sides, or the tent may rupture during curing or reflow, leaving a partial opening — which is why tenting is a solder-process protection, not a seal. Tenting is essentially free: it falls out of the normal solder-mask step, driven by whether your mask Gerber has an opening at that via.</p>
+<p><strong>Plugging</strong> means the hole is partially filled with a plugging material, typically solder mask ink or a dedicated plugging paste, pushed into the barrel from one side (or both). A plugged via is closed to solder and flux migration but still contains a void inside. Plugging adds a process step and is usually specified where tenting alone is not reliable enough — for example, vias close to pads that will see a solder wave, where a ruptured tent would let solder wick up the barrel and starve or bridge joints.</p>
+<p><strong>Filling</strong> means the hole is completely filled, usually with epoxy resin (sometimes copper in specialized processes), then planarized flat. A filled via can then be <strong>capped</strong> — plated over with copper — so the surface is a continuous, solderable pad. Filled-and-capped is what makes true via-in-pad possible: the via disappears into the pad, and the BGA ball or QFN thermal pad solders to a flat surface with no hole to swallow solder or trap flux.</p>
+<h2>IPC-4761 types: the shared shorthand</h2>
+<p>IPC-4761 classifies via protection into seven types, and quoting the type number on your drawing removes most ambiguity:</p>
+<ul>
+<li><strong>Type I</strong> — tented (mask over the hole, one or both sides)</li>
+<li><strong>Type II</strong> — tented and covered (mask tent plus an additional cover material)</li>
+<li><strong>Type III</strong> — plugged from one side</li>
+<li><strong>Type IV</strong> — plugged and covered</li>
+<li><strong>Type V</strong> — filled</li>
+<li><strong>Type VI</strong> — filled and covered</li>
+<li><strong>Type VII</strong> — filled and capped with plated copper</li>
+</ul>
+<p>Most production boards use Type I for ordinary signal vias and Type VII for via-in-pad under fine-pitch BGAs. Types III–VI fill the middle ground: thermal vias under exposed pads, test vias that must stay probe-able on one side only, or vias in areas where flux entrapment is a corrosion concern. If your drawing just says &quot;plug vias,&quot; the fabricator has to guess which type, which side, and which vias — and the guess may not match your assembly process.</p>
+<h2>How to choose: start from the failure you are preventing</h2>
+<ul>
+<li><strong>Solder wicking during wave or selective soldering.</strong> Vias near through-hole joints can draw solder up the barrel. Tenting (Type I) is usually enough if the via is not too large; very large vias tent poorly because the mask film sags and ruptures. For big holes near the wave, plugging is the safer call.</li>
+<li><strong>Solder theft and voiding under BGA or QFN pads.</strong> An open via in a pad steals solder volume and traps flux gases, producing voids and weak joints. This is the filled-and-capped case (Type VII) — there is no tenting shortcut, because the pad surface itself must be flat and sealed.</li>
+<li><strong>Flux and cleaning-fluid entrapment.</strong> A tented via with a ruptured film becomes a cup that collects flux and wash water, a corrosion and CAF risk in humid service. Plugging or filling closes that path.</li>
+<li><strong>Test access.</strong> If a via doubles as a test point, it must stay open on the probe side. Specify protection per side — plugged or tented on the component side, open on the test side — rather than a blanket board-wide note.</li>
+<li><strong>Thermal vias under exposed pads.</strong> Open thermal vias wick solder away from the pad during reflow. Tenting the bottom side helps; filled vias conduct heat best and eliminate wicking entirely, at higher cost. The right choice depends on how much thermal margin the design has.</li>
+</ul>
+<p>Hole size matters throughout: tenting works reliably only up to a certain diameter, and filling very small laser microvias is a different process from filling a 0.3 mm mechanically drilled through via. HXLFAB&#x27;s published envelope — laser microvias down to 0.10 mm and mechanical drills from 0.15 mm, on boards of 1 to 30 layers — spans both regimes, so the via type in question should always be named alongside the protection type.</p>
+<h2>Specifying it so the fabricator cannot misread you</h2>
+<p>1. <strong>Name the IPC-4761 type</strong> for each via class: &quot;All vias not in pads: Type I tented both sides. Vias in BGA pads: Type VII filled and capped.&quot; 2. <strong>Define which vias</strong> by drill size or by a separate drill file / via class in the CAD data, not by description alone. If only some vias are filled, the fabricator needs a machine-readable way to tell them apart. 3. <strong>Make the mask Gerber agree with the note.</strong> A tented via must have no mask opening; a via you want open for probing must have one. Contradictions between the drawing note and the Gerber data are the single most common cause of wrong via treatment. 4. <strong>State the side</strong> for one-sided plugging or tenting, using the same top/bottom convention as the rest of the drawing. 5. <strong>Call out planarity where it matters.</strong> For filled-and-capped vias in pads, a flatness expectation (no dimple that traps flux, no bump that tilts the part) belongs on the drawing. 6. <strong>Do not ask for filling where tenting suffices.</strong> Filling is an added process with its own yield and cost profile; blanket &quot;fill all vias&quot; notes on a board with thousands of signal vias buy nothing.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Writing &quot;tent all vias&quot; on a via-in-pad BGA design</strong>, then discovering at assembly that solder has drained into the holes. Tenting never substitutes for filled-and-capped in a pad.</li>
+<li><strong>Assuming tenting seals the via.</strong> A tent is a thin mask film; it can rupture in reflow and was never a hermetic or moisture seal. If the design needs a seal, specify plugging or filling.</li>
+<li><strong>Forgetting the mask Gerber.</strong> The note says tented, the Gerber has openings at every via, and the board comes back with open vias — built exactly as the data said.</li>
+<li><strong>Mixing via classes without a key.</strong> Filled vias, tented vias and open test vias on one board are fine, as long as each class is identifiable in the data package.</li>
+<li><strong>Specifying fill material by brand name</strong> instead of by performance. Unless a specific resin property is critical, let the fabricator use their qualified fill process and judge the result: complete fill, planar surface, cap adhesion.</li>
+</ul>
+<h2>Via protection checklist</h2>
+<ul>
+<li>[ ] Every via class assigned an IPC-4761 type (I–VII), not just &quot;tented&quot; or &quot;plugged&quot;</li>
+<li>[ ] Via-in-pad locations specified as filled and capped (Type VII)</li>
+<li>[ ] Filled/plugged vias identifiable by drill size or separate data layer</li>
+<li>[ ] Solder-mask Gerber openings consistent with the drawing note, side by side</li>
+<li>[ ] Test vias left open on the probe side</li>
+<li>[ ] Large vias near wave-soldered joints plugged rather than tented</li>
+<li>[ ] Planarity expectation stated for capped vias in pads</li>
+<li>[ ] No blanket fill-everything note where tenting would do</li>
+</ul>
+<h2>The note is cheap; the respin is not</h2>
+<p>Via protection is a small line on the fabrication drawing with outsized assembly consequences. Tenting protects against the solder wave, plugging closes the barrel against wicking and entrapment, and filling with a copper cap turns a via into pad. Naming the IPC-4761 type per via class, and making the Gerber data agree with the note, costs nothing at design time and prevents the most common version of this failure. HXLFAB builds boards from 1 to 30 layers with 3/3 mil trace and space, 0.10 mm laser microvias, mechanical drills from 0.15 mm, finished thickness from 0.15 to 7.0 mm, copper up to 4 oz inner and 8 oz outer, panels up to 850 by 520 mm, in PTFE and FR-4 including TG135, TG150 and TG170 grades.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers and fabrication drawing to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks via treatment against the mask data and pad geometry before production starts. If your board mixes tented, plugged and filled vias, say so in the package; that mix is exactly where a second pair of eyes pays off.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/pcb-via-in-pad-filled-capped-vias/">Via-in-pad: filled and capped vias</a></li>
+<li><a href="/articles/qfn-thermal-vias-exposed-pad/">Thermal vias under a QFN exposed pad</a></li>
+<li><a href="/articles/pcb-solder-mask-silkscreen/">Solder mask and silkscreen</a></li>
+<li><a href="/articles/smd-vs-nsmd-bga-pads/">SMD vs NSMD BGA pads</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>

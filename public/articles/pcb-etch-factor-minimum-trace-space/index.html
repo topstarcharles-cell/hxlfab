@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Etch Factor and Minimum Trace/Space | HXLFAB</title>
+  <meta name="description" content="PCB etch factor explained: how copper weight, undercut and artwork compensation set minimum trace and space, and how to design rules that etch reliably.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/pcb-etch-factor-minimum-trace-space/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="PCB Etch Factor and Minimum Trace/Space | HXLFAB"><meta property="og:description" content="PCB etch factor explained: how copper weight, undercut and artwork compensation set minimum trace and space, and how to design rules that etch reliably."><meta property="og:url" content="https://hxlfab.com/articles/pcb-etch-factor-minimum-trace-space/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/pcb-etch-factor-minimum-trace-space/#article","headline":"PCB Etch Factor: How Copper Weight Sets Minimum Trace and Space","description":"PCB etch factor explained: how copper weight, undercut and artwork compensation set minimum trace and space, and how to design rules that etch reliably.","url":"https://hxlfab.com/articles/pcb-etch-factor-minimum-trace-space/","datePublished":"2026-12-19","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"PCB Etch Factor: How Copper Weight Sets Minimum Trace and Space","item":"https://hxlfab.com/articles/pcb-etch-factor-minimum-trace-space/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / PCB Etch Factor: How Copper Weight Sets Minimum Trace and Space</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>PCB Etch Factor: How Copper Weight Sets Minimum Trace and Space</h1><p class="lede">PCB etch factor explained: how copper weight, undercut and artwork compensation set minimum trace and space, and how to design rules that etch reliably.</p><p class="breadcrumbs">Published December 19, 2026</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>A trace drawn at 3 mil in CAD does not come off the etch line as a perfect 3 mil rectangle. Etchant removes copper downward through the foil, but it also attacks sideways under the resist. The finished trace is a trapezoid — narrower at the top than at the base — and the space between neighbouring traces is wider at the top than at the bottom. The ratio that describes that sideways attack is the <strong>etch factor</strong>, and it is the reason minimum trace and space rules cannot be separated from copper weight.</p>
+<p>Designers who treat trace/space as a single headline number — &quot;3/3 mil capable&quot; — run into trouble the moment a design combines fine geometry with heavy copper. This guide explains what etch factor means, how it scales with copper thickness, and how to set design rules that survive the etch bath.</p>
+<h2>What etch factor actually measures</h2>
+<p>Etch factor is defined as:</p>
+<p><strong>Etch factor = etch depth ÷ undercut per side</strong></p>
+<p>Etch depth is essentially the copper thickness being removed. Undercut is how far the etchant eats sideways under the resist edge on each side of a trace while it cuts through. An etch factor of 3:1 on 1 oz copper (about 35 µm, or 1.4 mil thick) means roughly 12 µm of undercut per side. The trace top ends up about 24 µm narrower than the artwork, before any compensation.</p>
+<p>Two consequences follow directly:</p>
+<ul>
+<li><strong>Undercut scales with copper thickness.</strong> Double the copper weight and, at the same etch factor, you roughly double the undercut. The geometry that etches cleanly in 0.5 oz outer copper may be impossible in 2 oz, and far beyond reach in 4 oz or 8 oz.</li>
+<li><strong>Space and trace trade against each other.</strong> Undercut narrows traces and widens spaces at the top of the copper. A design that is trace-limited and a design that is space-limited fail in opposite directions, which is why fabricators quote trace and space as a pair at a stated copper weight, not as two independent numbers.</li>
+</ul>
+<p>Real etch factors in production spray etching commonly fall in the region of 2:1 to 4:1 depending on chemistry, equipment, copper thickness and panel loading. The exact value is a process property, not a design input — what the designer controls is how much margin the geometry leaves for it.</p>
+<h2>Why copper weight rewrites the rule table</h2>
+<p>HXLFAB&#x27;s published envelope illustrates the tension: 3/3 mil trace and space, with copper up to 4 oz on inner layers and 8 oz on outer layers. Those numbers describe different corners of the capability space, not a single combination. Nobody etches 3 mil spaces through 8 oz copper; the undercut alone would consume the trace.</p>
+<p>As copper gets heavier, three things happen at once:</p>
+<ul>
+<li><strong>Minimum space grows fastest.</strong> Etchant must clear a deep, narrow trench between traces. In thick copper, a narrow space traps spent etchant, slows clearing, and risks copper slivers or shorts at the base of the trench. Space rules therefore relax more aggressively than trace rules as weight increases.</li>
+<li><strong>Minimum trace grows too.</strong> A narrow trace in thick copper loses a larger fraction of its width to undercut, and the remaining top width must still carry current, survive handling, and present a solderable, inspectable land.</li>
+<li><strong>Trapezoid shape starts to matter electrically.</strong> For impedance-controlled traces, the effective width is closer to an average of top and base widths. In heavy copper the difference between drawn width and effective width is large enough that impedance calculations using the CAD width alone will miss.</li>
+</ul>
+<p>A practical way to think about it: every step up in copper weight should trigger a fresh look at the design-rule table for that layer. Inner and outer layers often carry different weights in the same stackup, so a single global trace/space rule for the whole board is usually either too loose for the fine layers or unmanufacturable on the heavy ones. Set rules per layer, keyed to the copper weight actually specified in the stackup.</p>
+<h2>Artwork compensation: how fabricators fight undercut</h2>
+<p>Fabricators do not etch the CAD geometry exactly as drawn. In CAM, trace widths are typically <strong>compensated</strong> — drawn wider than nominal — so that after undercut, the finished trace lands on the target width. Compensation is calibrated per copper weight and process, which is why two fabricators can both accept the same Gerbers and apply different artwork adjustments.</p>
+<p>Compensation has limits, and designers feel them in two places:</p>
+<ul>
+<li><strong>Spaces shrink on the artwork.</strong> Widening every trace eats into the space between them. If the design space is already at the process minimum, there is no room left to compensate, and the fabricator must choose between under-width traces and under-cleared spaces.</li>
+<li><strong>Fine features distort first.</strong> Narrow necks, acute-angle corners, small isolated pads and tight annular rings lose proportionately more to undercut than wide copper. A geometry that is legal by the rule table can still etch poorly if it is full of fragile shapes.</li>
+</ul>
+<p>The designer&#x27;s job is not to pre-compensate — that double-corrects. It is to leave the fabricator room: spaces comfortably above the minimum where routing allows, and no reliance on the absolute minimum trace and the absolute minimum space in the same dense area at the same time.</p>
+<h2>Inner layers versus outer layers</h2>
+<p>Etching is not identical on inner and outer layers. Inner layers are etched as foil on core material (print-and-etch), so the copper thickness being etched is the foil weight in the stackup. Outer layers in a plated-through-hole process are usually pattern-plated: copper is added in the plating bath on top of a thinner base foil, so the etched thickness is base foil plus plated copper, and the distribution of that plated copper varies across the panel.</p>
+<p>That is one reason outer-layer minimum geometry is often quoted more conservatively than inner-layer geometry at the same nominal weight, and why specifying finished copper weight clearly — foil weight versus finished weight after plating — matters on the fabrication drawing. If your current-carrying calculation assumes 2 oz finished outer copper, say so; if the stackup note just says &quot;2 oz,&quot; the fabricator has to guess which convention you meant.</p>
+<h2>Design rules that respect the etch process</h2>
+<ul>
+<li><strong>Quote trace/space with copper weight, per layer.</strong> &quot;3/3 mil&quot; is only meaningful attached to a weight. HXLFAB publishes 3/3 mil trace and space alongside copper up to 4 oz inner and 8 oz outer — treat the fine geometry as belonging to light copper, and confirm the rule table for the weights in your stackup during DFM.</li>
+<li><strong>Protect space first in heavy copper.</strong> When a heavy-copper layer gets tight, preserve the space rule even at the expense of routing convenience: clearing deep narrow trenches is the harder etch problem, and shorts from uncleared copper are worse than slightly narrow traces.</li>
+<li><strong>Avoid minimum-everything regions.</strong> A BGA escape field at minimum trace *and* minimum space *and* minimum annular ring leaves no compensation room anywhere. Stagger the constraints so at least one dimension has margin.</li>
+<li><strong>Watch isolated fine features.</strong> Single narrow traces running alone in a large open area etch faster than traces in a dense field (etch loading). Where a fine trace must run alone, expect it to finish narrower, and avoid putting impedance-critical or current-critical geometry in that position without discussion.</li>
+<li><strong>Keep copper distribution reasonably even.</strong> Large solid pours next to fine geometry change local etch rates. Thieving and balance patterns are fabricator tools, but a design that is half solid plane and half fine escape routing on the same layer is asking the etch bath to do two jobs at once.</li>
+<li><strong>Model impedance with finished geometry.</strong> For controlled-impedance traces, use the trapezoid-aware width your fabricator recommends for the specified copper weight, and confirm with a test coupon rather than assuming the CAD width is the etched width.</li>
+</ul>
+<h2>Common etch-related mistakes</h2>
+<ul>
+<li><strong>Specifying heavy copper and fine geometry on the same layer</strong> because both numbers appeared in a capability table, without checking that they apply together.</li>
+<li><strong>Copying a rule table from a 1 oz design</strong> into a 2 oz or 3 oz power board and discovering at DFM that half the routing violates the real minimum space.</li>
+<li><strong>Pre-compensating artwork</strong> by drawing traces wider &quot;to allow for etching,&quot; then having the fabricator compensate again on top.</li>
+<li><strong>Ignoring finished versus foil copper weight</strong> on outer layers, so both current capacity and etch geometry are calculated on the wrong thickness.</li>
+<li><strong>Treating impedance width as CAD width</strong> in heavy copper, where the trapezoid error is largest.</li>
+</ul>
+<h2>Etch factor checklist</h2>
+<ul>
+<li>[ ] Trace/space rules set per layer, each tied to that layer&#x27;s specified copper weight</li>
+<li>[ ] Heavy-copper layers checked against a relaxed space rule, not the fine-geometry headline number</li>
+<li>[ ] No region simultaneously at minimum trace, minimum space and minimum annular ring</li>
+<li>[ ] Outer-layer copper specified as finished weight or foil weight, explicitly</li>
+<li>[ ] Impedance calculations using expected finished (trapezoid) trace width</li>
+<li>[ ] Isolated fine traces and copper-balance extremes reviewed for etch loading</li>
+<li>[ ] Artwork sent uncompensated, with nominal finished dimensions stated on the drawing</li>
+<li>[ ] Stackup, copper weights and rule assumptions included in the DFM package</li>
+</ul>
+<h2>Design for the trapezoid, not the rectangle</h2>
+<p>Etch factor is not a defect to be eliminated; it is the geometry of how copper is removed. Boards that manufacture well are designed with that trapezoid in mind: rules keyed to copper weight on every layer, space protected in heavy copper, compensation room left for CAM, and impedance modelled on finished width. HXLFAB&#x27;s published envelope — 1 to 30 layers, 3/3 mil trace and space, laser microvias down to 0.10 mm, mechanical drills from 0.15 mm, finished thickness from 0.15 to 7.0 mm, copper up to 4 oz inner and 8 oz outer, panels up to 850 by 520 mm, in PTFE and FR-4 including TG135, TG150 and TG170 grades — is wide, but the corners of that envelope do not all combine on one layer.</p>
+<p>HXLFAB offers a free DFM review — send your Gerbers, stackup with per-layer copper weights, and fabrication drawing to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review checks trace, space and copper weight together before production starts. If a layer mixes heavy copper with fine geometry, flag it in the package; that is exactly the combination a DFM check catches while the fix is still a rule-table edit.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+<li><a href="/articles/heavy-copper-pcb-design-rules/">Heavy copper PCB design rules</a></li>
+<li><a href="/articles/pcb-impedance-control/">PCB impedance control</a></li>
+<li><a href="/articles/pcb-manufacturing-tolerances-annular-ring-drill-routing/">Manufacturing tolerances: annular ring, drill and routing</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
