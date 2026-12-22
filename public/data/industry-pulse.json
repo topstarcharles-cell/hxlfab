@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T12:09:42.000Z",
+  "updatedAt": "2026-12-21T18:09:04.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,6 +51,12 @@
   },
   "news": [
     {
+      "title": "Next-generation design: why better components are not enough",
+      "url": "https://www.electronics.org/blog/next-generation-design-why-better-components-are-not-enough",
+      "source": "Global Electronics Association",
+      "publishedAt": "2026-12-21T18:09:04.000Z"
+    },
+    {
       "title": "Why circular electronics starts before design: Five questions with… Diana Radovan",
       "url": "https://www.electronics.org/blog/why-circular-electronics-starts-design-five-questions-diana-radovan",
       "source": "Global Electronics Association",
@@ -67,12 +73,6 @@
       "url": "https://pcea.net/2026/12/14/circuits-assembly-releases-free-2026-directory-of-ems-companies/",
       "source": "PCEA",
       "publishedAt": "2026-12-14T19:11:29.000Z"
-    },
-    {
-      "title": "Order Now: Shawn DuBravac on Tariffs, Rationing and the AI Build-Out",
-      "url": "https://www.electronics.org/blog/order-now-shawn-dubravac-tariffs-rationing-and-ai-build-out",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-14T12:46:26.000Z"
     }
   ],
   "newsSources": [
