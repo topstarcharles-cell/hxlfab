@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T18:09:04.000Z",
+  "updatedAt": "2026-12-23T16:47:27.000Z",
   "copper": {
     "seriesId": "PCOPPUSDM",
     "benchmark": "Global copper price",
@@ -51,6 +51,12 @@
   },
   "news": [
     {
+      "title": "Complaints Over Chip Export Bill Don’t ‘Match’ Up",
+      "url": "https://pcea.net/2026/12/23/complaints-over-chip-export-bill-dont-match-up/",
+      "source": "PCEA",
+      "publishedAt": "2026-12-23T16:47:27.000Z"
+    },
+    {
       "title": "Next-generation design: why better components are not enough",
       "url": "https://www.electronics.org/blog/next-generation-design-why-better-components-are-not-enough",
       "source": "Global Electronics Association",
@@ -67,12 +73,6 @@
       "url": "https://www.electronics.org/blog/why-circular-electronics-starts-design-five-questions-diana-radovan",
       "source": "Global Electronics Association",
       "publishedAt": "2026-12-16T12:09:42.000Z"
-    },
-    {
-      "title": "Global Electronics Association Emphasizes Need for Function-Critical PFAS Exemptions",
-      "url": "https://www.electronics.org/news-release/global-electronics-association-emphasizes-need-function-critical-pfas-exemptions",
-      "source": "Global Electronics Association",
-      "publishedAt": "2026-12-15T06:00:00.000Z"
     }
   ],
   "newsSources": [
