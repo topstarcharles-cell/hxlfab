@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Board Thickness Selection Guide | HXLFAB</title>
+  <meta name="description" content="How to choose PCB board thickness: standard 1.6 mm, thin and thick boards, stackup, stiffness, connectors, impedance and panel effects explained.">
+  <meta name="theme-color" content="#08242e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hxlfab.com/articles/pcb-board-thickness-selection/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="HXLFAB"><meta property="og:title" content="PCB Board Thickness Selection Guide | HXLFAB"><meta property="og:description" content="How to choose PCB board thickness: standard 1.6 mm, thin and thick boards, stackup, stiffness, connectors, impedance and panel effects explained."><meta property="og:url" content="https://hxlfab.com/articles/pcb-board-thickness-selection/"><meta property="og:image" content="https://hxlfab.com/images/cnc-drilling.webp">
+  <link rel="stylesheet" href="/styles.css?v=20260815f"><link rel="stylesheet" href="/product-pages.css?v=20260815f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://hxlfab.com/#organization","name":"HXLFAB","url":"https://hxlfab.com/","email":"sales@hxlfab.com","telephone":"+86 138 2366 3114"},{"@type":"Article","@id":"https://hxlfab.com/articles/pcb-board-thickness-selection/#article","headline":"PCB Board Thickness: How to Choose the Right Finished Thickness","description":"How to choose PCB board thickness: standard 1.6 mm, thin and thick boards, stackup, stiffness, connectors, impedance and panel effects explained.","url":"https://hxlfab.com/articles/pcb-board-thickness-selection/","datePublished":"2027-01-01","author":{"@id":"https://hxlfab.com/#organization"},"publisher":{"@id":"https://hxlfab.com/#organization"},"about":"Printed circuit board manufacturing"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hxlfab.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://hxlfab.com/articles/"},{"@type":"ListItem","position":3,"name":"PCB Board Thickness: How to Choose the Right Finished Thickness","item":"https://hxlfab.com/articles/pcb-board-thickness-selection/"}]}]}</script>
+  <script src="/site.js?v=20260815f" defer></script>
+</head>
+<body>
+  <div class="utility"><div class="shell utility-inner"><span>PCB manufacturing · Guilin production base · Shenzhen service office</span><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></div></div>
+  <header class="header"><div class="shell nav"><a class="brand" href="/" aria-label="HXLFAB home"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><nav aria-label="Main navigation"><a href="/pcb-manufacturing/">Manufacturing</a><a href="/quality-certifications/">Quality</a><a href="/factory-process/">Factory</a><a href="/engineering-scenarios/">Engineering reviews</a><a href="/articles/">Articles</a><a href="/help-center/">Help</a><a href="/about/">About</a></nav><a class="button small" href="/#quote">Start an RFQ <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero"><div class="shell"><p class="breadcrumbs"><a href="/">Home</a> / <a href="/articles/">Articles</a> / PCB Board Thickness: How to Choose the Right Finished Thickness</p><div class="page-hero-grid"><div><p class="eyebrow">HXLFAB engineering notes</p><h1>PCB Board Thickness: How to Choose the Right Finished Thickness</h1><p class="lede">How to choose PCB board thickness: standard 1.6 mm, thin and thick boards, stackup, stiffness, connectors, impedance and panel effects explained.</p><p class="breadcrumbs">Published January 1, 2027</p><div class="hero-actions"><a class="button" href="/help-center/articles/what-dfm-review-covers/">Get a free DFM review <span>↗</span></a><a class="text-link" href="/#quote">Start an RFQ <span>→</span></a></div></div></div></div></section>
+    <section class="section"><div class="shell content-grid"><article class="content-copy">
+<p>Board thickness looks like a mechanical detail you can copy from the last project, and often 1.6 mm is indeed the right answer. But thickness is also an electrical and manufacturing parameter: it sets the dielectric spacing available for impedance, the aspect ratio of every drilled hole, the stiffness of the panel through assembly, and whether the board fits the connector, enclosure slot, or card guide it was designed for. Choosing PCB board thickness deliberately — rather than inheriting it — prevents a class of late surprises that no amount of routing skill can fix.</p>
+<h2>What &quot;thickness&quot; actually means</h2>
+<p>Specify finished thickness, not core thickness. The finished board is the sum of cores, prepreg, copper on every layer, solder mask, and surface finish, measured after fabrication. A stackup drawn with a 1.6 mm core will not produce a 1.6 mm board; the copper and mask alone add a tenth of a millimetre or more. Fabrication drawings should state the target finished thickness and its tolerance, and the stackup should be built to hit that target, adjusting prepreg and core combinations as needed.</p>
+<p>Tolerance matters as much as the nominal value. Finished thickness typically varies by roughly ten percent depending on construction, materials, and where on the panel you measure. If a board must slide into a connector or a tight enclosure channel, design the fit around the tolerance band, not the nominal number — and say so in the fabrication notes so the fabricator knows the dimension is functional, not incidental.</p>
+<h2>Why 1.6 mm is the default</h2>
+<p>The familiar 1.6 mm (0.062 inch) standard survives for good reasons. It is stiff enough for most board sizes to pass through assembly without excessive flex, thin enough for economical drilling and plating, compatible with the largest range of connectors and standoffs, and supported by the widest choice of standard cores and prepregs. For a typical multilayer control board with no mechanical constraints forcing otherwise, 1.6 mm remains the lowest-risk starting point.</p>
+<p>HXLFAB builds boards from 1 to 30 layers with 3/3 mil trace and space, 0.10 mm laser microvias, mechanical drills from 0.15 mm, finished thickness from 0.15 to 7.0 mm, copper up to 4 oz inner and 8 oz outer, panels up to 850 by 520 mm, in PTFE and FR-4 including TG135, TG150 and TG170 grades. That range exists because real products regularly need something other than the default — the rest of this guide is about recognising when.</p>
+<h2>When to go thinner</h2>
+<p>Thin boards — 1.0, 0.8, 0.6 mm and below — serve products where space or weight dominates: handheld devices, modules that stack inside an enclosure, and boards that must flex slightly to fit a curved housing. Thinning the board also shortens via barrels and can help high-speed transitions, and it reduces the dielectric distance to reference planes, which some impedance targets prefer.</p>
+<p>The costs are mechanical. A thin board flexes under connector insertion force, component weight, and its own panel handling; large thin panels warp more easily, need carrier support through assembly, and are less forgiving of unbalanced copper distribution. If you go thin, keep the board small or well supported, balance copper across the stackup, and think early about how the panel will be held during soldering and test.</p>
+<h2>When to go thicker</h2>
+<p>Thick boards — 2.0, 2.4, 3.2 mm and beyond — buy stiffness and stackup room. Large boards, heavy components, high insertion-force connectors, and backplanes that must stay flat under load all benefit. Extra thickness also gives a high-layer-count stackup room for more plane pairs, wider dielectric spacing for power distribution, and better separation between noisy and sensitive layers.</p>
+<p>The costs are in the holes. Every drilled via gets longer, so aspect ratio (board thickness divided by drill diameter) climbs; beyond roughly 8:1 to 10:1, plating uniformity in the barrel becomes progressively harder and small drills stop being practical. Thick boards also weigh more, cost more material, and take longer to drill and rout. If a design needs both many layers and small vias, that tension belongs in the stackup discussion before layout, not after.</p>
+<h2>Thickness, impedance, and stackup symmetry</h2>
+<p>Impedance is set by trace geometry and the distance to the reference plane, so total thickness constrains how the dielectric budget can be divided among layers. A thin board forces reference planes close to signal layers, which suits narrow traces and tight impedance targets but leaves little room for power-plane separation. A thick board allows generous spacing but may push outer-layer traces far from their reference if the stackup is not planned.</p>
+<p>Whatever the total, keep the construction symmetric about the centre: mirrored copper weights, core thicknesses, and material types. Asymmetric stackups are a leading cause of warpage, and the effect grows as boards get thinner and larger. Symmetry is cheap at stackup time and impossible to retrofit.</p>
+<h2>Connectors, slots, and mechanical interfaces</h2>
+<p>Edge connectors, card guides, and enclosure slots are where thickness stops being a preference. Gold-finger edge connectors are specified for a defined board thickness range, and a board outside it makes poor contact or damages the connector. Press-fit connectors care about finished hole size and plating, which interact with thickness through aspect ratio. Even simple standoff mounting cares: a board that flexes between screws can crack solder joints on large ceramic components.</p>
+<p>List every mechanical interface that touches the board — connectors, guides, shields, heatsinks, enclosure ribs — and check each against the finished thickness and its tolerance before freezing the stackup.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Specifying core thickness and assuming it equals finished thickness</li>
+<li>Designing a connector or slot fit around nominal thickness, ignoring tolerance</li>
+<li>Choosing a thin board for space, then discovering panel flex in assembly</li>
+<li>Adding layers to a fixed thickness until dielectric spacing starves impedance and power planes</li>
+<li>Demanding small drills in a thick board without checking aspect ratio</li>
+<li>Asymmetric stackup construction that warps, especially on large thin panels</li>
+<li>Changing thickness late without rechecking impedance, drill sizes, and connector fit</li>
+</ul>
+<h2>Board thickness checklist</h2>
+<ul>
+<li>[ ] State target finished thickness and tolerance on the fabrication drawing</li>
+<li>[ ] Confirm the stackup sums to the target including copper and solder mask</li>
+<li>[ ] Check every connector, slot, and guide against thickness plus tolerance</li>
+<li>[ ] Verify drill aspect ratios are platable at the chosen thickness</li>
+<li>[ ] Confirm dielectric spacing supports your impedance and power-plane needs</li>
+<li>[ ] Keep the stackup symmetric to control warpage</li>
+<li>[ ] Plan panel support if the board is thin, large, or heavily loaded</li>
+<li>[ ] Flag functional thickness requirements in the fabrication notes</li>
+</ul>
+<h2>Thickness is a design decision, not a default</h2>
+<p>The right thickness is the one that satisfies the mechanical interfaces, gives the stackup room to do its electrical job, and keeps every hole platable — in that order. Start from 1.6 mm, move thinner or thicker only for a named reason, and write the finished target and tolerance where the fabricator will see it.</p>
+<p>HXLFAB offers a free DFM review — send your fabrication package to <a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a>, and the review can check finished thickness, stackup symmetry, drill aspect ratios, and connector fit before production. If thickness is driven by a connector or enclosure, note that in the package so the review starts from your constraints.</p>
+<h2>Related capabilities</h2>
+<ul>
+<li><a href="/pcb-manufacturing/">PCB manufacturing capabilities</a></li>
+<li><a href="/multilayer-pcb/">Multilayer PCB capabilities</a></li>
+<li><a href="/hdi-pcb/">HDI PCB capabilities</a></li>
+<li><a href="/articles/ultra-thin-pcb-manufacturing/">Ultra-thin PCB manufacturing</a></li>
+<li><a href="/articles/pcb-copper-balance-warpage-flatness/">PCB copper balance, warpage and flatness</a></li>
+<li><a href="/articles/pcb-impedance-control/">PCB impedance control</a></li>
+<li><a href="/articles/pcb-gold-fingers-edge-connectors/">PCB gold fingers and edge connectors</a></li>
+<li><a href="/articles/press-fit-hole-tolerance-plating/">Press-fit hole tolerance and plating</a></li>
+<li><a href="/articles/dfm-checklist/">PCB DFM checklist</a></li>
+<li><a href="/help-center/articles/what-dfm-review-covers/">Free DFM review</a></li>
+</ul>
+    </article><aside class="side-panel"><p class="eyebrow">Free DFM review</p><h2>Get a second pair of eyes before you build</h2><p>Send your stackup and design files and an engineer checks them against HXLFAB capabilities — free, before you commit to an order.</p><a class="button" href="/help-center/articles/what-dfm-review-covers/">What the review covers <span>↗</span></a><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a></aside></div></section>
+    <section class="page-cta"><div class="shell page-cta-grid"><h2>Ready to review your PCB build?</h2><a class="button" href="/#quote">Upload Gerber files <span>↗</span></a></div></section>
+  </main>
+  <footer><div class="shell footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-bars"><i></i><i></i><i></i></span><span>HXL<strong>FAB</strong></span></a><p>PCB manufacturing brand<br>Guilin production base · Shenzhen service office</p></div><div><span>Evidence</span><p><a href="/quality-certifications/">Quality & certifications</a><br><a href="/factory-process/">Factory & process</a><br><a href="/engineering-scenarios/">Engineering scenarios</a></p></div><div><span>Working together</span><p><a href="/help-center/">Help center</a><br><a href="/working-with-us/">Working with us</a><br><a href="/about/">About & team</a><br><a href="/contact/">Contact engineering</a></p></div><div><span>Contact</span><p><a href="mailto:sales@hxlfab.com">sales@hxlfab.com</a><br><a href="tel:+8613823663114">+86 138 2366 3114</a></p></div></div><div class="shell footer-bottom"><span>© 2026 HXLFAB. All rights reserved.</span><span><a href="/privacy-file-handling/">Privacy & file handling</a> · Technical data subject to engineering confirmation.</span></div></footer>
+</body>
+</html>
